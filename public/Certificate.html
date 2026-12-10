@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Certificate | Hunar Barhao</title>
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--indigo:#4F46E5;--teal:#14B8A6;--teal-text:#0F766E;--amber:#F59E0B;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC}
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;padding:24px 16px 48px;-webkit-font-smoothing:antialiased}
+    .bar{max-width:1000px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .bar a,.bar button{font:600 14px 'Inter',sans-serif;min-height:44px;padding:0 18px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+    .back{color:var(--ink);background:#fff;border:1px solid var(--line)}
+    .print{color:#fff;background:var(--indigo);border:0}
+    .print:hover{background:#4338CA}
+    :focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+    .note{max-width:1000px;margin:0 auto 16px;font-size:13px;color:var(--muted)}
+    .msg{max-width:560px;margin:60px auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px}
+    .msg h1{font-size:18px;margin:0 0 8px}.msg p{color:var(--muted);font-size:14px;margin:0 0 16px}
+
+    /* the certificate: A4 landscape ratio */
+    .cert{max-width:1000px;margin:0 auto;aspect-ratio:297/210;background:#fff;border:1px solid var(--line);border-radius:6px;position:relative;padding:clamp(14px,3vw,34px);box-shadow:0 10px 30px rgba(15,23,42,.08)}
+    .frame{height:100%;border:3px solid var(--indigo);border-radius:4px;padding:clamp(6px,1.2vw,10px)}
+    .inner{height:100%;border:1px solid var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:clamp(12px,3vw,34px) clamp(14px,4vw,56px);position:relative;overflow:hidden}
+    .inner::before{content:"";position:absolute;inset:0;background:url(logo-watermark.svg) center/36% no-repeat;opacity:.05;pointer-events:none}
+    .brand{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(14px,2.2vw,22px);color:var(--ink)}
+    .brand img{height:clamp(22px,3.4vw,38px);width:auto}
+    .kicker{font-size:clamp(9px,1.2vw,13px);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    h1.title{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(20px,4.2vw,44px);line-height:1.15;margin:0;color:var(--indigo)}
+    .type-mentor h1.title{color:var(--teal-text)}
+    .lead{font-size:clamp(10px,1.5vw,16px);color:var(--muted);margin:0}
+    .name{font-family:'Poppins',sans-serif;font-weight:600;font-size:clamp(20px,4vw,42px);margin:0;padding:0 clamp(10px,3vw,40px) 4px;border-bottom:2px solid var(--amber);display:inline-block;max-width:100%;overflow-wrap:anywhere}
+    .body{font-size:clamp(10px,1.55vw,16px);line-height:1.6;max-width:720px;margin:0;color:var(--ink)}
+    .body strong{font-weight:700}
+    .foot{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:clamp(8px,1.1vw,12px);color:var(--muted)}
+    .foot b{display:block;color:var(--ink);font-size:clamp(9px,1.3vw,14px);font-weight:600}
+    .fine{font-size:clamp(7px,.95vw,10.5px);color:var(--muted);max-width:640px;margin:0}
+    .stack{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vw,14px);width:100%}
+
+    @page{size:A4 landscape;margin:0}
+    @media print{
+      body{background:#fff;padding:0;min-height:0}
+      .bar,.note{display:none!important}
+      .cert{max-width:none;width:297mm;height:210mm;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;margin:0;padding:10mm}
+      *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+  </style>
+</head>
+<body>
+  <div class="bar" id="bar">
+    <a class="back" href="Dashboard.html#completed-section">&larr; Back to Dashboard</a>
+    <button class="print" id="print-btn" type="button" disabled>Download / Print as PDF</button>
+  </div>
+  <p class="note" id="note">In the print window choose &ldquo;Save as PDF&rdquo; as the destination.</p>
+
+  <main id="stage" aria-live="polite">
+    <div class="msg"><p>Loading your certificate&hellip;</p></div>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    const type = params.get('type');
+    const stage = document.getElementById('stage');
+    const printBtn = document.getElementById('print-btn');
+
+    function msg(title, text) {
+      stage.innerHTML = '';
+      const box = document.createElement('div'); box.className = 'msg';
+      const h = document.createElement('h1'); h.textContent = title;
+      const p = document.createElement('p'); p.textContent = text;
+      const a = document.createElement('a'); a.href = 'Dashboard.html#completed-section'; a.textContent = 'Back to Dashboard';
+      a.style.cssText = 'color:#4F46E5;font-weight:600';
+      box.append(h, p, a);
+      stage.appendChild(box);
+      document.getElementById('note').style.display = 'none';
+    }
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function fmt(d) {
+      try { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; }
+    }
+
+    function render(c) {
+      const isLearner = c.type === 'learner';
+      const cert = el('article', 'cert type-' + c.type);
+      cert.setAttribute('aria-label', isLearner ? 'Course Completion Certificate' : 'Peer Mentor Experience Certificate');
+      const frame = el('div', 'frame'); const inner = el('div', 'inner');
+
+      const top = el('div', 'stack');
+      const brand = el('div', 'brand');
+      const logo = document.createElement('img'); logo.src = 'logo-mark.svg'; logo.alt = '';
+      brand.append(logo, el('span', null, 'Hunar Barhao'));
+      top.append(brand, el('div', 'kicker', 'Peer skill exchange'));
+
+      const mid = el('div', 'stack');
+      mid.append(el('h1', 'title', isLearner ? 'Certificate of Completion' : 'Peer Mentor Experience Certificate'));
+      mid.append(el('p', 'lead', 'This is proudly presented to'));
+      mid.append(el('p', 'name', c.recipient));
+
+      const body = el('p', 'body');
+      const b = (t) => { const x = el('strong', null, t); return x; };
+      if (isLearner) {
+        body.append('for successfully completing a ', b(c.weeks + '-week'), ' peer learning course in ', b(c.skill),
+          ', taught by ', b(c.partner), ', including the final quiz, through the Hunar Barhao skill exchange.');
+      } else {
+        body.append('for mentoring ', b(c.partner), ' in ', b(c.skill), ' over ', b(c.weeks + ' weeks'),
+          ': planning the learning roadmap, teaching the sessions and preparing the final quiz, through the Hunar Barhao skill exchange.');
+      }
+      mid.append(body);
+
+      const foot = el('div', 'foot');
+      const d1 = el('div'); d1.append(el('b', null, fmt(c.startedAt) + ' to ' + fmt(c.completedAt)), 'Learning period');
+      const d2 = el('div'); d2.style.textAlign = 'right'; d2.append(el('b', null, c.code), 'Certificate ID');
+      foot.append(d1, d2);
+
+      const bottom = el('div', 'stack');
+      bottom.append(foot, el('p', 'fine', 'Issued by Hunar Barhao, a peer-to-peer student skill exchange. This certificate recognises peer learning and teaching on the platform. It is not an accredited qualification or an employment record.'));
+
+      inner.append(top, mid, bottom);
+      frame.appendChild(inner); cert.appendChild(frame);
+      stage.innerHTML = ''; stage.appendChild(cert);
+      document.title = (isLearner ? 'Course Completion' : 'Peer Mentor') + ' Certificate - ' + c.recipient;
+      printBtn.disabled = false;
+    }
+
+    printBtn.addEventListener('click', () => window.print());
+
+    (async () => {
+      if (!token) { location.replace('Login.html'); return; }
+      if (!id || !['learner', 'mentor'].includes(type)) { msg('Certificate not found', 'This link is not valid.'); return; }
+      try {
+        const res = await fetch('/api/certificates/' + encodeURIComponent(id) + '/' + type, { headers: { Authorization: 'Bearer ' + token } });
+        if (res.status === 401) { localStorage.removeItem('token'); localStorage.removeItem('user'); location.replace('Login.html'); return; }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { msg('Certificate not available yet', data.message || 'Please try again later.'); return; }
+        render(data.certificate);
+      } catch (e) {
+        msg('Could not load certificate', 'Check your connection and try again.');
+      }
+    })();
+  </script>
+</body>
+</html>

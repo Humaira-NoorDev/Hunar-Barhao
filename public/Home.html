@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hunar Barhao | Sikho Sikhao - Learn a skill by teaching one</title>
+<meta content="Hunar Barhao matches you with peers who know what you want to learn and want to learn what you know. Reciprocal skill exchange platform." name="description"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with Forms & Container Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#4F46E5',
+              indigoHover: '#4338CA',
+              indigoLight: '#EEF2FF',
+              indigoBorder: '#E0E7FF',
+              teal: '#0F766E',
+              tealDark: '#115E59',
+              tealLight: '#F0FDFA',
+              tealBorder: '#99F6E4',
+              dark: '#0F172A',
+              slate: '#64748B',
+              bgLight: '#F8FAFC',
+              cardBorder: '#E2E8F0',
+            }
+          },
+          boxShadow: {
+            'card-hover': '0 12px 32px -4px rgba(79, 70, 229, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
+            'match-glow': '0 0 28px rgba(20, 184, 166, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Precise Aesthetics -->
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg"/><link rel="stylesheet" href="theme.css"/></head>
+<body class="page-home min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+<!-- BEGIN: SiteHeader -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#E2E8F0]">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+<!-- Brand Logo -->
+<a aria-label="Hunar Barhao Homepage" class="flex items-center gap-3 transition-opacity hover:opacity-90" href="Home.html">
+<span class="hb-brand"><img src="logo-mark.svg" alt="" class="hb-mark"/><span class="hb-word"><span class="hb-w1">Hunar</span> <span class="hb-w2">Barhao</span></span></span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav aria-label="Main Navigation" class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-[#64748B] hover:text-[#4F46E5] transition-colors" href="#how-it-works">How it works</a>
+<a class="text-sm font-medium text-[#64748B] hover:text-[#4F46E5] transition-colors" href="#benefits">Benefits</a>
+<a class="text-sm font-medium text-[#64748B] hover:text-[#4F46E5] transition-colors" href="#skills">Explore skills</a>
+</nav>
+<!-- Desktop Action Buttons -->
+<div class="hidden md:flex items-center gap-3">
+<a class="px-4 py-2 text-sm font-semibold text-[#0F172A] hover:text-[#4F46E5] rounded-xl transition-colors" href="Login.html">
+          Log in
+        </a>
+<a class="px-5 py-2.5 text-sm font-semibold text-white bg-[#4F46E5] hover:bg-[#4338CA] rounded-xl shadow-sm transition-all duration-150 ease-in-out hover:shadow" href="Sign_up.html">
+          Sign up free
+        </a>
+</div>
+<!-- Mobile Menu Toggle Button -->
+<div class="md:hidden">
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="p-2 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" id="mobile-menu-button" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer Menu -->
+<div class="hidden md:hidden border-b border-[#E2E8F0] bg-white px-4 pt-3 pb-6 space-y-3" id="mobile-menu">
+<a class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-[#0F172A] hover:bg-[#F1F5F9]" href="#how-it-works">How it works</a>
+<a class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-[#0F172A] hover:bg-[#F1F5F9]" href="#benefits">Benefits</a>
+<a class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-[#0F172A] hover:bg-[#F1F5F9]" href="#skills">Explore skills</a>
+<div class="pt-3 border-t border-[#E2E8F0] flex flex-col gap-2">
+<a class="w-full text-center py-2.5 text-sm font-semibold text-[#0F172A] border border-[#E2E8F0] rounded-xl hover:bg-[#F1F5F9]" href="Login.html">Log in</a>
+<a class="w-full text-center py-2.5 text-sm font-semibold text-white bg-[#4F46E5] hover:bg-[#4338CA] rounded-xl" href="Sign_up.html">Sign up free</a>
+</div>
+</div>
+</header>
+<!-- END: SiteHeader -->
+<main class="flex-grow">
+<!-- BEGIN: HeroSection -->
+<section aria-labelledby="hero-heading" class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden bg-gradient-to-b from-white to-[#F8FAFC]">
+<!-- Background Decorative Accents -->
+<div class="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(#E0E7FF_1px,transparent_1px)] [background-size:20px_20px] -z-10"></div>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Hero Text Copy (Col 1 to 7) -->
+<div class="lg:col-span-7 text-center lg:text-left">
+<!-- Eyebrow Pill -->
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EEF2FF] border border-[#E0E7FF] text-[#4F46E5] text-xs font-bold tracking-wide uppercase mb-6">
+<span class="w-2 h-2 rounded-full bg-[#4F46E5] animate-pulse"></span>
+              Sikho Sikhao • Peer Skill Exchange
+            </div>
+<!-- Main Headline -->
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0F172A] leading-[1.15] mb-6" id="hero-heading">
+              Learn a skill by <span class="text-[#4F46E5] relative inline-block">teaching<svg class="absolute left-0 -bottom-1.5 w-full text-[#F59E0B] h-2.5" preserveaspectratio="none" viewbox="0 0 100 10"><path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" stroke-width="4"></path></svg></span> one.
+            </h1>
+<!-- Subtitle -->
+<p class="text-lg sm:text-xl text-[#64748B] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Hunar Barhao matches you with people who know what you want to learn and want to learn what you know.
+            </p>
+<!-- CTA Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-base shadow-sm transition-all duration-150 ease-in-out hover:shadow-md gap-2 group" href="Sign_up.html">
+<span>Get started free</span>
+<svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-[#E2E8F0] hover:border-[#94A3B8] bg-white text-[#0F172A] font-semibold text-base transition-colors gap-2" href="#how-it-works">
+<span>See how it works</span>
+<svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+<!-- Trust Bar / Key Stats Microline -->
+<div class="mt-8 pt-6 border-t border-[#E2E8F0]/60 flex items-center justify-center lg:justify-start gap-6 text-xs text-[#64748B] font-medium">
+<div class="flex items-center gap-1.5">
+<svg class="w-4 h-4 text-[#115E59]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                100% Free Knowledge Exchange
+              </div>
+<div class="flex items-center gap-1.5">
+<svg class="w-4 h-4 text-[#115E59]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                Curated Peer Matching
+              </div>
+</div>
+</div>
+<!-- Hero Visual: Reciprocal Matching Graphic (Col 8 to 12) -->
+<div class="lg:col-span-5 relative flex justify-center items-center">
+<!-- Subtle Watermark Symbol in Background -->
+<div class="absolute -right-4 -bottom-6 w-72 h-72 opacity-10 pointer-events-none select-none z-0">
+<img alt="" aria-hidden="true" class="w-full h-full object-contain" src="logo-watermark.svg"/>
+</div>
+<!-- Match Container Wrapper -->
+<div class="relative z-10 w-full max-w-md space-y-4">
+<!-- Person A Card (Sarah) -->
+<div class="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow relative">
+<div class="flex items-center justify-between pb-3.5 border-b border-[#E2E8F0]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#4F46E5] to-[#6366F1] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                      PA
+                    </div>
+<div>
+<h2 class="text-sm font-bold text-[#0F172A] leading-tight">Sarah K.</h2>
+<span class="text-xs text-[#64748B]">Example profile</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#EEF2FF] text-[#4F46E5] border border-[#C7D2FE]">
+                    Online
+                  </span>
+</div>
+<div class="mt-3.5 space-y-2.5">
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-[#64748B] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span> Can teach:
+                    </span>
+<span class="px-2.5 py-1 rounded-md font-semibold text-xs bg-[#F0FDFA] text-[#115E59] border border-[#99F6E4]">
+                      Frontend Development
+                    </span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-[#64748B] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span> Wants to learn:
+                    </span>
+<span class="px-2.5 py-1 rounded-md font-semibold text-xs bg-[#EEF2FF] text-[#4338CA] border border-[#E0E7FF]">
+                      Backend Development
+                    </span>
+</div>
+</div>
+</div>
+<!-- Reciprocal Floating Match Badge -->
+<div class="relative py-1 flex items-center justify-center">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-dashed border-[#0F766E]/40"></div>
+</div>
+<div class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#99F6E4] shadow-match-glow text-[#115E59] text-xs font-bold tracking-wide uppercase">
+<svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+<span>100% Reciprocal Match</span>
+</div>
+</div>
+<!-- Person B Card (David) -->
+<div class="bg-white rounded-2xl p-5 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow relative">
+<div class="flex items-center justify-between pb-3.5 border-b border-[#E2E8F0]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#0F766E] to-[#5EEAD4] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+                      PB
+                    </div>
+<div>
+<h2 class="text-sm font-bold text-[#0F172A] leading-tight">David M.</h2>
+<span class="text-xs text-[#64748B]">Example profile</span>
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#EEF2FF] text-[#4338CA] border border-[#C7D2FE]">
+                    Example
+                  </span>
+</div>
+<div class="mt-3.5 space-y-2.5">
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-[#64748B] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span> Can teach:
+                    </span>
+<span class="px-2.5 py-1 rounded-md font-semibold text-xs bg-[#F0FDFA] text-[#115E59] border border-[#99F6E4]">
+                      Backend Development
+                    </span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="font-medium text-[#64748B] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span> Wants to learn:
+                    </span>
+<span class="px-2.5 py-1 rounded-md font-semibold text-xs bg-[#EEF2FF] text-[#4338CA] border border-[#E0E7FF]">
+                      Frontend Development
+                    </span>
+</div>
+</div>
+</div>
+<!-- Footer Caption in Hero Card -->
+<p class="text-center text-xs text-[#64748B] italic pt-1">
+                Example of a two-way match
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: HowItWorksSection -->
+<section aria-labelledby="how-heading" class="py-20 md:py-28 bg-white border-y border-[#E2E8F0]" id="how-it-works">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5] bg-[#EEF2FF] px-3 py-1 rounded-full border border-[#E0E7FF]">
+            Simple 3-Step Process
+          </span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] mt-4 mb-3 tracking-tight" id="how-heading">
+            How it works
+          </h2>
+<p class="text-lg text-[#64748B]">
+            Three steps. Nothing extra.
+          </p>
+</div>
+<!-- Steps Grid Container with Connecting Line -->
+<div class="relative">
+<!-- Horizontal desktop connector line -->
+<div aria-hidden="true" class="hidden md:block absolute top-1/2 left-16 right-16 h-0.5 -translate-y-8 bg-gradient-to-r from-[#E2E8F0] via-[#4F46E5]/25 to-[#E2E8F0] -z-0"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+<!-- Step 01 -->
+<div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-8 hover:border-[#4F46E5]/30 transition-all hover:bg-white hover:shadow-card-hover group">
+<div class="flex items-center justify-between mb-6">
+<span class="text-4xl font-extrabold text-[#4F46E5]/70 group-hover:text-[#4F46E5] transition-colors">01</span>
+<div class="w-12 h-12 rounded-xl bg-[#EEF2FF] border border-[#E0E7FF] flex items-center justify-center text-[#4F46E5]">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<h3 class="text-xl font-bold text-[#0F172A] mb-2.5">Add your skills</h3>
+<p class="text-sm text-[#64748B] leading-relaxed">
+                List what you can teach and what you want to learn. It takes less than two minutes to configure your profile.
+              </p>
+</div>
+<!-- Step 02 -->
+<div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-8 hover:border-[#4F46E5]/30 transition-all hover:bg-white hover:shadow-card-hover group">
+<div class="flex items-center justify-between mb-6">
+<span class="text-4xl font-extrabold text-[#4F46E5]/70 group-hover:text-[#4F46E5] transition-colors">02</span>
+<div class="w-12 h-12 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] flex items-center justify-center text-[#115E59]">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<h3 class="text-xl font-bold text-[#0F172A] mb-2.5">Find your match</h3>
+<p class="text-sm text-[#64748B] leading-relaxed">
+                We automatically show people whose knowledge fits yours both ways. No cold outreach needed.
+              </p>
+</div>
+<!-- Step 03 -->
+<div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-8 hover:border-[#4F46E5]/30 transition-all hover:bg-white hover:shadow-card-hover group">
+<div class="flex items-center justify-between mb-6">
+<span class="text-4xl font-extrabold text-[#4F46E5]/70 group-hover:text-[#4F46E5] transition-colors">03</span>
+<div class="w-12 h-12 rounded-xl bg-[#EEF2FF] border border-[#E0E7FF] flex items-center justify-center text-[#4F46E5]">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<h3 class="text-xl font-bold text-[#0F172A] mb-2.5">Swap and grow</h3>
+<p class="text-sm text-[#64748B] leading-relaxed">
+                Send a swap request, schedule sessions, learn collaboratively, and build verified reputation scores.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HowItWorksSection -->
+<!-- BEGIN: BenefitsSection -->
+<section aria-labelledby="benefits-heading" class="py-20 md:py-28 bg-[#F8FAFC]" id="benefits">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Header -->
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-xs font-bold uppercase tracking-wider text-[#115E59] bg-[#F0FDFA] px-3 py-1 rounded-full border border-[#99F6E4]">
+            Why Choose Peer Exchange
+          </span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] mt-4 mb-3 tracking-tight" id="benefits-heading">
+            Why Hunar Barhao
+          </h2>
+<p class="text-lg text-[#64748B]">
+            Built for people who learn by doing.
+          </p>
+</div>
+<!-- 2x2 Feature Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+<!-- Benefit 1 -->
+<div class="bg-white p-8 rounded-2xl border border-[#E2E8F0] hover:border-[#4F46E5]/40 transition-all duration-200 hover:shadow-card-hover flex items-start gap-5">
+<div class="w-12 h-12 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] flex-shrink-0 flex items-center justify-center text-[#115E59]">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#0F172A] mb-1.5">Learn for free</h3>
+<p class="text-sm text-[#64748B] leading-relaxed">
+                No money involved. You pay with what you know. High-quality peer tutoring without subscription paywalls or fees.
+              </p>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="bg-white p-8 rounded-2xl border border-[#E2E8F0] hover:border-[#4F46E5]/40 transition-all duration-200 hover:shadow-card-hover flex items-start gap-5">
+<div class="w-12 h-12 rounded-xl bg-[#EEF2FF] border border-[#E0E7FF] flex-shrink-0 flex items-center justify-center text-[#4F46E5]">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#0F172A] mb-1.5">Two-way matching</h3>
+<p class="text-sm text-[#64748B] leading-relaxed">
+                You always give and get, so every swap is fair. Both participants are invested equally in each other's success.
+              </p>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="bg-white p-8 rounded-2xl border border-[#E2E8F0] hover:border-[#4F46E5]/40 transition-all duration-200 hover:shadow-card-hover flex items-start gap-5">
+<div class="w-12 h-12 rounded-xl bg-[#EEF2FF] border border-[#E0E7FF] flex-shrink-0 flex items-center justify-center text-[#4F46E5]">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#0F172A] mb-1.5">Real people, real skills</h3>
+<p class="text-sm text-[#64748B] leading-relaxed">
+                Ratings after each swap help you choose who to learn from. Build an authentic track record verified by community feedback.
+              </p>
+</div>
+</div>
+<!-- Benefit 4 -->
+<div class="bg-white p-8 rounded-2xl border border-[#E2E8F0] hover:border-[#4F46E5]/40 transition-all duration-200 hover:shadow-card-hover flex items-start gap-5">
+<div class="w-12 h-12 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] flex-shrink-0 flex items-center justify-center text-[#115E59]">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-lg font-bold text-[#0F172A] mb-1.5">Simple and focused</h3>
+<p class="text-sm text-[#64748B] leading-relaxed">
+                No feeds, no algorithmic doomscrolling, no vanity metrics. Just clear matches and focused skill development.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: BenefitsSection -->
+<!-- BEGIN: SkillsSection -->
+<section aria-labelledby="skills-heading" class="py-20 md:py-24 bg-white border-b border-[#E2E8F0]" id="skills">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5] bg-[#EEF2FF] px-3.5 py-1 rounded-full border border-[#E0E7FF]">
+          Popular Categories
+        </span>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] mt-4 mb-3 tracking-tight" id="skills-heading">
+          Skills people swap
+        </h2>
+<p class="text-base sm:text-lg text-[#64748B] max-w-xl mx-auto mb-10">
+          Find peers ready to exchange knowledge across tech, creative, and professional fields.
+        </p>
+<!-- Interactive Skill Tags -->
+<div class="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto" data-purpose="skill-tag-cloud">
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span>
+<span>Frontend</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+<span>Backend</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#6366F1]"></span>
+<span>UI/UX Design</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#5EEAD4]"></span>
+<span>Databases</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#6366F1]"></span>
+<span>Data Analysis</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+<span>Video Editing</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#14B8A6]"></span>
+<span>Public Speaking</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#115E59]"></span>
+<span>Languages</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span>
+<span>Mobile Apps</span>
+</button>
+<button class="group px-4 py-2.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-sm font-semibold text-[#0F172A] transition-all flex items-center gap-2 shadow-xs hover:shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-[#6366F1]"></span>
+<span>Machine Learning</span>
+</button>
+</div>
+</div>
+</section>
+<!-- END: SkillsSection -->
+<!-- BEGIN: FinalCTA -->
+<section aria-labelledby="cta-heading" class="py-16 md:py-24 bg-[#F8FAFC]">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Indigo Card Container -->
+<div class="relative bg-[#4F46E5] rounded-3xl p-8 sm:p-12 lg:p-16 text-white overflow-hidden shadow-xl">
+<!-- Subtle Standalone H Symbol Watermark in Background -->
+<div class="absolute -right-8 -bottom-16 w-80 h-80 sm:w-96 sm:h-96 opacity-15 pointer-events-none select-none">
+<img alt="" aria-hidden="true" class="w-full h-full object-contain filter brightness-200" src="logo-watermark.svg"/>
+</div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 text-white" id="cta-heading">
+              Ready to grow your hunar?
+            </h2>
+<p class="text-base sm:text-lg text-[#E0E7FF] mb-8 leading-relaxed">
+              Create your free account and find your first match. Join a community of driven learners swapping real skills every day.
+            </p>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+<a class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white text-[#4F46E5] font-bold text-base hover:bg-[#F1F5F9] transition-colors shadow-sm" href="Sign_up.html">
+                Create your free account
+              </a>
+<span class="text-xs text-[#E0E7FF] text-center sm:text-left">
+                No credit card required • Takes 2 minutes
+              </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FinalCTA -->
+</main>
+<!-- BEGIN: SiteFooter -->
+<footer aria-labelledby="footer-heading" class="bg-[#0F172A] text-white pt-16 pb-12 border-t border-[#1E293B]">
+<h2 class="sr-only" id="footer-heading">Footer</h2>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#1E293B]">
+<!-- Brand Info Column -->
+<div class="md:col-span-6 space-y-4">
+<!-- Logo placed in clean white capsule for high-contrast presentation -->
+<div class="inline-block">
+<span class="hb-brand on-dark"><img src="logo-mark.svg" alt="" class="hb-mark"/><span class="hb-word"><span class="hb-w1">Hunar</span> <span class="hb-w2">Barhao</span></span></span>
+</div>
+<p class="text-sm text-[#64748B] max-w-sm">
+            Hunar Barhao matches people who want to learn with people who want to teach. Knowledge exchange through reciprocal learning.
+          </p>
+<div class="text-xs font-semibold text-[#94A3B8] tracking-wider uppercase">
+            SIKHO SIKHAO
+          </div>
+</div>
+<!-- Product Links -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider">Product</h3>
+<ul class="space-y-2.5 text-sm text-[#64748B]">
+<li><a class="hover:text-white transition-colors" href="#how-it-works">How it works</a></li>
+<li><a class="hover:text-white transition-colors" href="#benefits">Benefits</a></li>
+<li><a class="hover:text-white transition-colors" href="#skills">Skills</a></li>
+</ul>
+</div>
+<!-- Account Links -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider">Account</h3>
+<ul class="space-y-2.5 text-sm text-[#64748B]">
+<li><a class="hover:text-white transition-colors" href="Login.html">Log in</a></li>
+<li><a class="hover:text-white transition-colors" href="Sign_up.html">Sign up</a></li>
+</ul>
+</div>
+</div>
+<!-- Copyright Bar -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+<p>© 2026 Hunar Barhao. All rights reserved. · <a class="hover:text-white underline" href="terms.html">Terms</a> · <a class="hover:text-white underline" href="privacy.html">Privacy</a></p>
+<p>Empowering mutual growth through skill swapping.</p>
+</div>
+</div>
+</footer>
+<!-- END: SiteFooter -->
+<!-- BEGIN: InteractiveScripts -->
+<script data-purpose="mobile-nav-toggle">
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (menuButton && mobileMenu) {
+        menuButton.addEventListener('click', function () {
+          const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+          menuButton.setAttribute('aria-expanded', !isExpanded);
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close drawer on clicking any anchor
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuButton.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    });
+  </script>
+<!-- END: InteractiveScripts -->
+<script>
+  // If the visitor is already logged in: say who, and offer Dashboard or Log out
+  (function () {
+    try {
+      if (!localStorage.getItem('token')) return;
+      var name = '';
+      try { name = (JSON.parse(localStorage.getItem('user')) || {}).fullName || ''; } catch (e) {}
+      function logout(ev) {
+        if (ev) ev.preventDefault();
+        try { localStorage.removeItem('token'); localStorage.removeItem('user'); } catch (e) {}
+        window.location.replace('Home.html');
+      }
+      // banner at the very top
+      var bar = document.createElement('div');
+      bar.className = 'w-full bg-[#EEF2FF] text-[#0F172A] text-sm px-4 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1';
+      var who = document.createElement('span');
+      who.appendChild(document.createTextNode('Signed in as '));
+      var strong = document.createElement('strong');
+      strong.textContent = name || 'your account';
+      who.appendChild(strong);
+      var dash = document.createElement('a');
+      dash.href = 'Dashboard.html'; dash.className = 'font-semibold underline'; dash.textContent = 'Go to Dashboard';
+      var out = document.createElement('a');
+      out.href = 'Home.html'; out.className = 'font-semibold underline'; out.textContent = name ? 'Not ' + name.split(' ')[0] + '? Log out' : 'Log out';
+      out.addEventListener('click', logout);
+      bar.appendChild(who); bar.appendChild(dash); bar.appendChild(out);
+      document.body.insertBefore(bar, document.body.firstChild);
+      // header / footer links
+      document.querySelectorAll('a[href="Login.html"]').forEach(function (a) {
+        a.href = 'Home.html'; a.textContent = 'Log out'; a.addEventListener('click', logout);
+      });
+      document.querySelectorAll('a[href="Sign_up.html"]').forEach(function (a) {
+        a.href = 'Dashboard.html';
+        var s = a.querySelector('span');
+        if (s) { s.textContent = 'Go to Dashboard'; } else { a.textContent = 'Go to Dashboard'; }
+      });
+    } catch (e) {}
+  })();
+</script>
+<script src="theme.js" defer></script><script src="hero3d.js" defer></script></body></html>

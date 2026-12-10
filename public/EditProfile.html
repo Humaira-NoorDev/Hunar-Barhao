@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Edit Profile — Hunar Barhao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script>
+    // Login guard: no token means not logged in
+    if (!localStorage.getItem('token')) { window.location.replace('Login.html'); }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#4F46E5',
+              hover: '#4338CA',
+              light: '#EEF2FF',
+              subtle: '#E0E7FF'
+            },
+            tealAccent: {
+              DEFAULT: '#0F766E',
+              hover: '#115E59',
+              badgeBg: '#CCFBF1',
+              badgeText: '#134E4A'
+            },
+            slateDark: '#0F172A',
+            slateMuted: '#64748B',
+            hairline: '#E2E8F0',
+            hairlineHover: '#CBD5E1',
+            amberState: {
+              bg: '#FEF3C7',
+              text: '#92400E',
+              star: '#F59E0B'
+            },
+            redState: {
+              bg: '#FEE2E2',
+              text: '#B91C1C'
+            }
+          },
+          boxShadow: {
+            subtle: '0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)',
+            elevate: '0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #4F46E5;
+      outline-offset: 2px;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg"/><link rel="stylesheet" href="theme.css"/></head>
+<body class="bg-[#F8FAFC] text-[#0F172A] min-h-screen flex flex-col antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white border-b border-[#E2E8F0]">
+    <div class="max-w-[1100px] mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Lockup -->
+      <div class="flex items-center gap-8">
+        <a href="Home.html" class="inline-flex items-center gap-3 focus-ring rounded-lg py-1 px-1">
+          <span class="hb-brand"><img src="logo-mark.svg" alt="" class="hb-mark"/><span class="hb-word"><span class="hb-w1">Hunar</span> <span class="hb-w2">Barhao</span></span></span>
+          <span class="hidden sm:inline-block text-[12px] font-semibold text-[#64748B] tracking-wider uppercase pl-2 border-l border-[#E2E8F0]">
+            Sikho Sikhao
+          </span>
+        </a>
+
+        <!-- Main Nav Links -->
+        <nav aria-label="Primary" id="main-nav" class="hidden md:flex items-center gap-1">
+          <a href="Dashboard.html" class="px-3.5 py-2 text-[14px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors focus-ring">
+            Dashboard
+          </a>
+          <a href="Dashboard.html#swaps-section" class="px-3.5 py-2 text-[14px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors focus-ring">
+            My Swaps
+          </a>
+          <a href="Dashboard.html#matches-section" class="px-3.5 py-2 text-[14px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors focus-ring">
+            Find Matches
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right User Controls -->
+      <div class="flex items-center gap-3">
+        <!-- User Pill -->
+        <div class="flex items-center gap-3 pl-3 pr-2 py-1.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-full">
+          <div class="w-8 h-8 rounded-full bg-[#4F46E5] text-white flex items-center justify-center font-bold text-xs ring-2 ring-white" id="header-initials">
+            ·
+          </div>
+          <div class="hidden sm:flex flex-col text-left leading-tight pr-1">
+            <span id="header-name" class="text-[13px] font-semibold text-[#0F172A]">Loading…</span>
+            <span id="header-meta" class="text-[11px] text-[#64748B]"></span>
+          </div>
+          <a id="profile-btn" href="EditProfile.html" title="My Profile" aria-label="My Profile" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF] transition-colors focus-ring">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </a>
+          <a id="logout-btn" href="Home.html" onclick="try{localStorage.removeItem('token');localStorage.removeItem('user');}catch(e){}" class="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full text-[12px] font-semibold text-[#64748B] hover:text-[#B91C1C] hover:bg-red-50 transition-colors focus-ring" title="Log Out" aria-label="Log Out"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Log out</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[760px] mx-auto px-4 sm:px-6 py-8 space-y-6" id="edit-profile">
+
+    <div>
+      <h1 id="page-title" class="text-[28px] sm:text-[32px] font-bold text-[#0F172A] tracking-[-0.02em] leading-tight">Edit your profile</h1>
+      <p id="page-sub" class="text-[15px] sm:text-[16px] text-[#64748B] mt-1">Other students see your name, introduction, skills and links.</p>
+    </div>
+
+    <div id="setup-banner" class="hidden flex items-start gap-2.5 bg-[#EEF2FF] border border-[#4F46E5]/20 rounded-xl px-4 py-3 text-[14px] text-[#4338CA]">
+      <span class="material-symbols-outlined text-[20px] shrink-0">waving_hand</span>
+      <span><strong>Welcome to Hunar Barhao!</strong> Complete your profile once to get started. You can change everything later from the profile icon.</span>
+    </div>
+
+    <div id="form-error" class="hidden bg-[#FEE2E2] text-[#B91C1C] border border-red-200 rounded-xl px-4 py-3 text-[14px] font-medium" role="alert"></div>
+
+    <form id="profile-form" class="space-y-6" novalidate>
+
+      <!-- PERSONAL INFORMATION -->
+      <section class="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-7 shadow-subtle space-y-5">
+        <div class="flex items-center gap-3 pb-4 border-b border-[#E2E8F0]">
+          <div class="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">person</span>
+          </div>
+          <div>
+            <h2 class="text-[18px] font-bold text-[#0F172A]">Personal &amp; education</h2>
+            <p class="text-[13px] text-[#64748B]">Required</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="f-fullName" class="block text-[14px] font-bold text-[#0F172A] mb-1.5">Full name</label>
+          <input id="f-fullName" type="text" maxlength="80" autocomplete="name" class="w-full h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring" placeholder="Your name"/>
+          <p class="field-error hidden text-[12px] font-medium text-[#B91C1C] mt-1" data-for="fullName"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="f-university" class="block text-[14px] font-bold text-[#0F172A] mb-1.5">University</label>
+            <input id="f-university" type="text" maxlength="100" class="w-full h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring" placeholder="e.g. FAST-NUCES"/>
+            <p class="field-error hidden text-[12px] font-medium text-[#B91C1C] mt-1" data-for="university"></p>
+          </div>
+          <div>
+            <label for="f-city" class="block text-[14px] font-bold text-[#0F172A] mb-1.5">City</label>
+            <input id="f-city" type="text" maxlength="60" class="w-full h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring" placeholder="e.g. Lahore"/>
+            <p class="field-error hidden text-[12px] font-medium text-[#B91C1C] mt-1" data-for="city"></p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ABOUT -->
+      <section class="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-7 shadow-subtle space-y-5">
+        <div class="flex items-center gap-3 pb-4 border-b border-[#E2E8F0]">
+          <div class="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">edit_note</span>
+          </div>
+          <div>
+            <h2 class="text-[18px] font-bold text-[#0F172A]">About you</h2>
+            <p class="text-[13px] text-[#64748B]">A short introduction so other students know who they are swapping with.</p>
+          </div>
+        </div>
+        <div>
+          <label for="f-bio" class="block text-[14px] font-bold text-[#0F172A] mb-1.5">Short introduction</label>
+          <textarea id="f-bio" rows="4" maxlength="500" placeholder="e.g. Final-year CS student who loves building web apps and wants to learn data analysis." class="w-full px-3.5 py-2.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 outline-none"></textarea>
+          <div class="flex justify-between mt-1">
+            <p class="field-error hidden text-[12px] font-medium text-[#B91C1C]" data-for="bio"></p>
+            <p id="bio-count" class="text-[12px] text-[#64748B] ml-auto">0 / 500 (minimum 20)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LINKS -->
+      <section class="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-7 shadow-subtle space-y-5">
+        <div class="flex items-center gap-3 pb-4 border-b border-[#E2E8F0]">
+          <div class="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">link</span>
+          </div>
+          <div>
+            <h2 class="text-[18px] font-bold text-[#0F172A]">Links</h2>
+            <p class="text-[13px] text-[#64748B]">Required. Your LinkedIn and portfolio show your background.</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="f-linkedin" class="block text-[14px] font-bold text-[#0F172A] mb-1.5">LinkedIn profile *</label>
+          <input id="f-linkedin" type="text" maxlength="200" class="w-full h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring" placeholder="https://www.linkedin.com/in/your-name"/>
+          <p class="field-error hidden text-[12px] font-medium text-[#B91C1C] mt-1" data-for="linkedin"></p>
+        </div>
+        <div>
+          <label for="f-portfolio" class="block text-[14px] font-bold text-[#0F172A] mb-1.5">Portfolio or projects *</label>
+          <input id="f-portfolio" type="text" maxlength="200" class="w-full h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring" placeholder="https://github.com/you or your website"/>
+          <p class="field-error hidden text-[12px] font-medium text-[#B91C1C] mt-1" data-for="portfolio"></p>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-7 shadow-subtle space-y-6">
+        <div class="flex items-center gap-3 pb-4 border-b border-[#E2E8F0]">
+          <div class="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">swap_horiz</span>
+          </div>
+          <div>
+            <h2 class="text-[18px] font-bold text-[#0F172A]">Skills</h2>
+            <p class="text-[13px] text-[#64748B]">These generate your matches. Add at least one of each.</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <label for="p-teach-input" class="block text-[14px] font-bold text-[#0F172A]">Skills I can teach</label>
+          <div class="flex gap-2">
+            <input type="text" id="p-teach-input" maxlength="80" placeholder="e.g. Python, Graphic Design, Git" class="flex-1 h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring"/>
+            <button type="button" onclick="addSkill('teach')" class="h-11 px-4 bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-[13px] rounded-xl transition-colors focus-ring min-h-[44px]">Add</button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1" id="p-teach-chips"></div>
+          <p class="field-error hidden text-[12px] font-medium text-[#B91C1C]" data-for="teach"></p>
+        </div>
+
+        <div class="space-y-3">
+          <label for="p-learn-input" class="block text-[14px] font-bold text-[#0F172A]">Skills I want to learn</label>
+          <div class="flex gap-2">
+            <input type="text" id="p-learn-input" maxlength="80" placeholder="e.g. Docker, Data Science, React" class="flex-1 h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring"/>
+            <button type="button" onclick="addSkill('learn')" class="h-11 px-4 bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-[13px] rounded-xl transition-colors focus-ring min-h-[44px]">Add</button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1" id="p-learn-chips"></div>
+          <p class="field-error hidden text-[12px] font-medium text-[#B91C1C]" data-for="learn"></p>
+        </div>
+      </section>
+
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+        <a id="view-public" href="Dashboard.html" class="hidden text-[14px] font-semibold text-[#4F46E5] hover:underline self-start sm:self-center">View my public profile</a>
+        <div class="flex items-center justify-end gap-3 sm:ml-auto">
+          <a id="cancel-link" href="Dashboard.html" class="px-4 py-2.5 border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F1F5F9] text-[14px] font-semibold rounded-xl transition-colors min-h-[44px] inline-flex items-center focus-ring">Cancel</a>
+          <button id="save-btn" type="submit" class="px-5 py-2.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[14px] font-semibold rounded-xl transition-colors min-h-[44px] focus-ring">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-[#0F172A] text-white px-5 py-3 rounded-xl shadow-elevate flex items-center gap-3 text-[14px] font-medium transition-all">
+    <span class="material-symbols-outlined text-[#F59E0B] text-xl" id="toast-icon">check_circle</span>
+    <span id="toast-msg">Swap request sent successfully!</span>
+  </div>
+
+  <!-- MINIMAL PRODUCTION FOOTER (Deep Slate #0F172A) -->
+  <footer aria-labelledby="footer-heading" class="mt-16 bg-[#0F172A] text-white pt-16 pb-12 border-t border-[#1E293B]">
+<h2 class="sr-only" id="footer-heading">Footer</h2>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#1E293B]">
+<!-- Brand Info Column -->
+<div class="md:col-span-6 space-y-4">
+<!-- Logo placed in clean white capsule for high-contrast presentation -->
+<div class="inline-block">
+<span class="hb-brand on-dark"><img src="logo-mark.svg" alt="" class="hb-mark"/><span class="hb-word"><span class="hb-w1">Hunar</span> <span class="hb-w2">Barhao</span></span></span>
+</div>
+<p class="text-sm text-[#64748B] max-w-sm">
+            Hunar Barhao matches people who want to learn with people who want to teach. Knowledge exchange through reciprocal learning.
+          </p>
+<div class="text-xs font-semibold text-[#94A3B8] tracking-wider uppercase">
+            SIKHO SIKHAO
+          </div>
+</div>
+<!-- Product Links -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider">Product</h3>
+<ul class="space-y-2.5 text-sm text-[#64748B]">
+<li><a class="hover:text-white transition-colors" href="Home.html#how-it-works">How it works</a></li>
+<li><a class="hover:text-white transition-colors" href="Home.html#benefits">Benefits</a></li>
+<li><a class="hover:text-white transition-colors" href="Home.html#skills">Skills</a></li>
+</ul>
+</div>
+<!-- Account Links -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider">Account</h3>
+<ul class="space-y-2.5 text-sm text-[#64748B]">
+<li><a class="hover:text-white transition-colors" href="Dashboard.html">Dashboard</a></li>
+<li><a class="hover:text-white transition-colors" href="EditProfile.html">Edit profile</a></li>
+</ul>
+</div>
+</div>
+<!-- Copyright Bar -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+<p>© 2026 Hunar Barhao. All rights reserved. · <a class="hover:text-white underline" href="terms.html">Terms</a> · <a class="hover:text-white underline" href="privacy.html">Privacy</a></p>
+<p>Empowering mutual growth through skill swapping.</p>
+</div>
+</div>
+</footer>
+
+  <script>
+    const token = localStorage.getItem('token');
+    let me = null;
+    let setupMode = false;
+    const draft = { teach: [], learn: [] };
+
+    const byId = (id) => document.getElementById(id);
+    const norm = (s) => String(s).trim().toLowerCase();
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function initialsOf(name) {
+      const p = String(name || '').trim().split(/\s+/).filter(Boolean);
+      return p.slice(0, 2).map((x) => x[0]).join('').toUpperCase() || '?';
+    }
+    function showToast(message, icon = 'check_circle') {
+      byId('toast-msg').textContent = message;
+      byId('toast-icon').textContent = icon;
+      byId('toast').classList.remove('hidden');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => byId('toast').classList.add('hidden'), 3500);
+    }
+    function clearLogin() { localStorage.removeItem('token'); localStorage.removeItem('user'); }
+
+    async function api(path, options = {}) {
+      const res = await fetch(path, {
+        ...options,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(options.headers || {}) }
+      });
+      if (res.status === 401) { clearLogin(); window.location.replace('Login.html'); throw new Error('unauthorized'); }
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok) throw new Error(data.message || 'Something went wrong');
+      return data;
+    }
+
+    function applyHeader(user) {
+      if (!user) return;
+      const where = [user.city, user.university].filter(Boolean).join(' • ');
+      byId('header-name').textContent = user.fullName;
+      byId('header-initials').textContent = initialsOf(user.fullName);
+      byId('header-meta').textContent = where || 'Hunar Barhao member';
+    }
+
+    /* ----- skills chips ----- */
+    function renderDraft() {
+      ['teach', 'learn'].forEach((type) => {
+        const style = type === 'teach'
+          ? 'bg-[#CCFBF1] text-[#134E4A] border border-[#0F766E]/20'
+          : 'bg-[#EEF2FF] text-[#4338CA] border border-[#4F46E5]/20';
+        byId('p-' + type + '-chips').innerHTML = draft[type].map((s, i) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium ${style}">
+            ${esc(s)}
+            <button type="button" onclick="removeSkill('${type}', ${i})" class="w-6 h-6 hover:text-red-700 flex items-center justify-center rounded-full" aria-label="Remove ${esc(s)}">✕</button>
+          </span>`).join('');
+      });
+    }
+    function addSkill(type) {
+      const input = byId('p-' + type + '-input');
+      input.value.split(',').forEach((raw) => {
+        const val = raw.replace(/\s+/g, ' ').trim();
+        if (!val) return;
+        if (val.length > 40) { showToast('Each skill must be 40 characters or less.', 'info'); return; }
+        if (draft[type].length >= 15) { showToast('You can add up to 15 skills.', 'info'); return; }
+        if (draft[type].some((s) => norm(s) === norm(val))) return;
+        draft[type].push(val);
+      });
+      input.value = '';
+      renderDraft();
+    }
+    function removeSkill(type, index) { draft[type].splice(index, 1); renderDraft(); }
+
+    /* ----- validation ----- */
+    function looksLikeUrl(v) {
+      try {
+        const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v);
+        return (u.protocol === 'http:' || u.protocol === 'https:') && u.hostname.includes('.');
+      } catch (e) { return false; }
+    }
+
+    function validate() {
+      const val = (id) => byId(id).value.trim();
+      const errors = {};
+      if (val('f-fullName').length < 2) errors.fullName = 'Please enter your full name.';
+      if (!val('f-university')) errors.university = 'Please enter your university.';
+      if (!val('f-city')) errors.city = 'Please enter your city.';
+      if (val('f-bio').length < 20) errors.bio = 'Please write at least 20 characters about yourself.';
+      if (!val('f-linkedin')) errors.linkedin = 'LinkedIn link is required.';
+      else if (!looksLikeUrl(val('f-linkedin'))) errors.linkedin = 'This does not look like a valid link.';
+      if (!val('f-portfolio')) errors.portfolio = 'Portfolio link is required.';
+      else if (!looksLikeUrl(val('f-portfolio'))) errors.portfolio = 'This does not look like a valid link.';
+      if (setupMode) {
+        if (!draft.teach.length) errors.teach = 'Add at least one skill you can teach.';
+        if (!draft.learn.length) errors.learn = 'Add at least one skill you want to learn.';
+      }
+      document.querySelectorAll('.field-error').forEach((el) => {
+        const msg = errors[el.dataset.for];
+        el.textContent = msg || '';
+        el.classList.toggle('hidden', !msg);
+      });
+      return errors;
+    }
+
+    /* ----- page setup ----- */
+    function fillForm() {
+      byId('f-fullName').value = me.fullName || '';
+      byId('f-university').value = me.university || '';
+      byId('f-city').value = me.city || '';
+      byId('f-bio').value = me.bio || '';
+      updateBioCount();
+      byId('f-linkedin').value = me.linkedin || '';
+      byId('f-portfolio').value = me.portfolio || '';
+      draft.teach = [...(me.skillsOffered || [])];
+      draft.learn = [...(me.skillsWanted || [])];
+      renderDraft();
+    }
+
+    function configureMode() {
+      if (setupMode) {
+        byId('page-title').textContent = 'Set up your profile';
+        byId('page-sub').textContent = 'A few details so other students know who they are swapping with.';
+        byId('setup-banner').classList.remove('hidden');
+        byId('cancel-link').classList.add('hidden');
+        byId('save-btn').textContent = 'Save & Continue';
+        const nav = byId('main-nav'); if (nav) nav.classList.add('hidden', 'md:hidden');
+        const pb = byId('profile-btn'); if (pb) pb.classList.add('hidden');
+      } else {
+        const link = byId('view-public');
+        link.href = 'Profile.html?id=' + encodeURIComponent(me.id);
+        link.classList.remove('hidden');
+      }
+    }
+
+    function updateBioCount() {
+      byId('bio-count').textContent = byId('f-bio').value.length + ' / 500 (minimum 20)';
+    }
+    byId('f-bio').addEventListener('input', updateBioCount);
+    ['teach', 'learn'].forEach((type) => {
+      byId('p-' + type + '-input').addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') { ev.preventDefault(); addSkill(type); }
+      });
+    });
+
+    byId('profile-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      byId('form-error').classList.add('hidden');
+      const errors = validate();
+      if (Object.keys(errors).length) {
+        const first = document.querySelector('.field-error:not(.hidden)');
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const val = (id) => byId(id).value.trim();
+      const btn = byId('save-btn');
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      try {
+        const data = await api('/api/me', {
+          method: 'PUT',
+          body: JSON.stringify({
+            fullName: val('f-fullName'),
+            university: val('f-university'),
+            city: val('f-city'),
+            bio: val('f-bio'),
+            linkedin: val('f-linkedin'),
+            portfolio: val('f-portfolio'),
+            skillsOffered: draft.teach,
+            skillsWanted: draft.learn,
+            completeProfile: setupMode
+          })
+        });
+        me = data.user;
+        localStorage.setItem('user', JSON.stringify(me));
+        if (setupMode) {
+          if (!me.profileCompleted) {
+            throw new Error('Your details were saved but setup could not be completed. Please try again.');
+          }
+          window.location.replace('Dashboard.html');
+          return;
+        }
+        applyHeader(me);
+        fillForm();
+        showToast('Profile updated!');
+      } catch (e) {
+        if (e.message !== 'unauthorized') {
+          const box = byId('form-error');
+          box.textContent = e.message;
+          box.classList.remove('hidden');
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    });
+
+    async function init() {
+      if (!token) return;
+      try { applyHeader(JSON.parse(localStorage.getItem('user'))); } catch (e) {}
+      byId('logout-btn').addEventListener('click', clearLogin);
+      try {
+        const data = await api('/api/me');
+        me = data.user;
+        setupMode = !me.profileCompleted;
+        localStorage.setItem('user', JSON.stringify(me));
+        applyHeader(me);
+        fillForm();
+        configureMode();
+      } catch (e) {
+        if (e.message !== 'unauthorized') showToast('Server se connect nahi ho saka', 'error');
+      }
+    }
+    init();
+  </script>
+<script src="theme.js" defer></script></body>
+</html>

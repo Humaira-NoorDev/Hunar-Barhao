@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Hunar Barhao — Student Peer Skill Exchange Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script>
+    // Login guard: no token means not logged in
+    if (!localStorage.getItem('token')) { window.location.replace('Login.html'); }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#4F46E5',
+              hover: '#4338CA',
+              light: '#EEF2FF',
+              subtle: '#E0E7FF'
+            },
+            tealAccent: {
+              DEFAULT: '#0F766E',
+              hover: '#115E59',
+              badgeBg: '#CCFBF1',
+              badgeText: '#134E4A'
+            },
+            slateDark: '#0F172A',
+            slateMuted: '#64748B',
+            hairline: '#E2E8F0',
+            hairlineHover: '#CBD5E1',
+            amberState: {
+              bg: '#FEF3C7',
+              text: '#92400E',
+              star: '#F59E0B'
+            },
+            redState: {
+              bg: '#FEE2E2',
+              text: '#B91C1C'
+            }
+          },
+          boxShadow: {
+            subtle: '0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)',
+            elevate: '0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #4F46E5;
+      outline-offset: 2px;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg"/><link rel="stylesheet" href="theme.css"/></head>
+<body class="bg-[#F8FAFC] text-[#0F172A] min-h-screen flex flex-col antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white border-b border-[#E2E8F0]">
+    <div class="max-w-[1100px] mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Lockup -->
+      <div class="flex items-center gap-8">
+        <a href="Home.html" class="inline-flex items-center gap-3 focus-ring rounded-lg py-1 px-1">
+          <span class="hb-brand"><img src="logo-mark.svg" alt="" class="hb-mark"/><span class="hb-word"><span class="hb-w1">Hunar</span> <span class="hb-w2">Barhao</span></span></span>
+          <span class="hidden sm:inline-block text-[12px] font-semibold text-[#64748B] tracking-wider uppercase pl-2 border-l border-[#E2E8F0]">
+            Sikho Sikhao
+          </span>
+        </a>
+
+        <!-- Main Nav Links -->
+        <nav aria-label="Primary" id="main-nav" class="hidden md:flex items-center gap-1">
+          <a href="#dashboard" class="px-3.5 py-2 text-[14px] font-semibold text-[#4F46E5] bg-[#EEF2FF] rounded-lg transition-colors focus-ring" aria-current="page">
+            Dashboard
+          </a>
+          <a href="#swaps-section" class="px-3.5 py-2 text-[14px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors focus-ring">
+            My Swaps
+          </a>
+          <a href="#matches-section" class="px-3.5 py-2 text-[14px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors focus-ring">
+            Find Matches
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right User Controls -->
+      <div class="flex items-center gap-3">
+        <!-- User Pill -->
+        <div class="flex items-center gap-3 pl-3 pr-2 py-1.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-full">
+          <div class="w-8 h-8 rounded-full bg-[#4F46E5] text-white flex items-center justify-center font-bold text-xs ring-2 ring-white" id="header-initials">
+            ·
+          </div>
+          <div class="hidden sm:flex flex-col text-left leading-tight pr-1">
+            <span id="header-name" class="text-[13px] font-semibold text-[#0F172A]">Loading…</span>
+            <span id="header-meta" class="text-[11px] text-[#64748B]"></span>
+          </div>
+          <a id="profile-btn" href="EditProfile.html" title="My Profile" aria-label="My Profile" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF] transition-colors focus-ring">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </a>
+          <a id="logout-btn" href="Home.html" onclick="try{localStorage.removeItem('token');localStorage.removeItem('user');}catch(e){}" class="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full text-[12px] font-semibold text-[#64748B] hover:text-[#B91C1C] hover:bg-red-50 transition-colors focus-ring" title="Log Out" aria-label="Log Out"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Log out</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER (Max 1100px) -->
+  <main class="flex-1 w-full max-w-[1100px] mx-auto px-4 sm:px-6 py-8 space-y-8" id="dashboard">
+
+    <!-- PAGE HEADER & GREETING -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-[28px] sm:text-[32px] font-bold text-[#0F172A] tracking-[-0.02em] leading-tight">
+          Welcome back, <span id="welcome-name">there</span>!
+        </h1>
+        <p class="text-[15px] sm:text-[16px] text-[#64748B] mt-1">
+          Your reciprocal skill exchange hub. Teach what you know, learn what you love.
+        </p>
+      </div>
+
+      <!-- Quick Action Stats Pill -->
+      <div class="flex items-center gap-2 self-start md:self-auto bg-white border border-[#E2E8F0] rounded-xl px-4 py-2.5 shadow-subtle">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#0F766E] animate-pulse"></span>
+        <span class="text-[13px] font-medium text-[#0F172A]" id="match-pill-text">Finding your matches…</span>
+      </div>
+    </div>
+
+    <!-- 0. ACTIVE SESSIONS (shown first) -->
+    <section class="space-y-3" id="active-section">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[22px] text-[#F59E0B]">podcasts</span>
+          <h2 class="text-[22px] font-bold text-[#0F172A] tracking-[-0.01em]">Active Sessions</h2>
+        </div>
+        <span class="text-[13px] font-medium text-[#64748B]" id="active-count"></span>
+      </div>
+
+      <!-- Waiting requests banner -->
+      <div id="pending-banner" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FEF3C7] border border-amber-200 rounded-xl px-4 py-3">
+        <div class="flex items-center gap-2.5 text-[14px] text-[#0F172A]">
+          <span class="material-symbols-outlined text-[#92400E]">notifications_active</span>
+          <span id="pending-banner-text"></span>
+        </div>
+        <a href="#swaps-section" class="inline-flex items-center justify-center px-4 py-2 bg-white border border-amber-200 hover:border-[#92400E] text-[#92400E] text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring">Review requests</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="active-list"></div>
+
+      <!-- Requests I sent that are still pending -->
+      <div id="waiting-wrap" class="hidden space-y-2 pt-1">
+        <p class="text-[12px] font-semibold text-[#92400E] uppercase tracking-wider flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">hourglass_top</span>
+          Waiting for a reply
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="waiting-list"></div>
+      </div>
+    </section>
+
+    <!-- 1. USER SKILL PROFILE CARD -->
+    <section class="bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] rounded-xl p-6 sm:p-7 shadow-subtle transition-all duration-200">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#4F46E5] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">swap_horiz</span>
+          </div>
+          <div>
+            <h2 class="text-[18px] font-bold text-[#0F172A]">My Skill Exchange Matrix</h2>
+            <p class="text-[13px] text-[#64748B]">These preferences generate your two-way compatibility matches</p>
+          </div>
+        </div>
+
+        <button onclick="openSkillModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-[#E2E8F0] hover:border-[#4F46E5] text-[#0F172A] hover:text-[#4F46E5] text-[14px] font-semibold rounded-lg transition-colors min-h-[44px] min-w-[44px] focus-ring shadow-none">
+          <span class="material-symbols-outlined text-[18px]">tune</span>
+          <span>Edit Skills</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[12px] font-semibold text-[#134E4A] uppercase tracking-wider flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+              Skills I Can Teach
+            </span>
+            <span class="text-[12px] text-[#64748B] font-medium" id="teach-count"></span>
+          </div>
+          <div class="flex flex-wrap gap-2" id="user-teach-chips"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[12px] font-semibold text-[#4338CA] uppercase tracking-wider flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span>
+              Skills I Want to Learn
+            </span>
+            <span class="text-[12px] text-[#64748B] font-medium" id="learn-count"></span>
+          </div>
+          <div class="flex flex-wrap gap-2" id="user-learn-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SUGGESTED PEER MATCHES -->
+    <section class="space-y-5" id="matches-section">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-[22px] font-bold text-[#0F172A] tracking-[-0.01em]">Suggested Peer Matches</h2>
+          <p class="text-[14px] text-[#64748B] mt-0.5">Best matches first: students who teach what you want, and want what you teach.</p>
+        </div>
+
+        <!-- Filter Pill Chips (built from your skills) -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 custom-scroll" id="filter-container"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="matches-grid"></div>
+
+      <!-- EMPTY STATE -->
+      <div id="matches-empty" class="hidden bg-white border border-[#E2E8F0] rounded-xl p-12 text-center shadow-subtle">
+        <div class="w-12 h-12 rounded-full bg-[#E2E8F0] text-[#64748B] flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-2xl">search_off</span>
+        </div>
+        <h4 class="text-[16px] font-bold text-[#0F172A]" id="matches-empty-title">No matches yet</h4>
+        <p class="text-[14px] text-[#64748B] mt-1 max-w-sm mx-auto" id="matches-empty-text"></p>
+        <button onclick="openSkillModal()" class="mt-4 inline-flex items-center justify-center px-4 py-2 bg-[#4F46E5] text-white text-[13px] font-semibold rounded-lg hover:bg-[#4338CA] transition-colors focus-ring min-h-[44px]">
+          Edit Skills
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. SWAP REQUESTS -->
+    <section class="space-y-4 pt-2" id="swaps-section">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E2E8F0]">
+        <div>
+          <h2 class="text-[22px] font-bold text-[#0F172A] tracking-[-0.01em]">Exchange Requests</h2>
+          <p class="text-[14px] text-[#64748B]">Respond to proposals and track the ones you sent</p>
+        </div>
+
+        <div class="flex items-center p-1 bg-[#E2E8F0] rounded-xl border border-[#E2E8F0] self-start sm:self-auto">
+          <button id="tab-btn-incoming" onclick="switchTab('incoming', this)" class="tab-btn px-3.5 py-1.5 text-[13px] font-semibold text-[#4F46E5] bg-white rounded-lg shadow-sm transition-all focus-ring min-h-[38px]">
+            Incoming Requests <span id="incoming-badge" class="ml-1 px-1.5 py-0.5 text-[11px] bg-[#EEF2FF] text-[#4F46E5] rounded-full font-bold">0</span>
+          </button>
+          <button id="tab-btn-sent" onclick="switchTab('sent', this)" class="tab-btn px-3.5 py-1.5 text-[13px] font-medium text-[#64748B] hover:text-[#0F172A] rounded-lg transition-all focus-ring min-h-[38px]">
+            Sent Proposals <span id="sent-badge" class="ml-1 px-1.5 py-0.5 text-[11px] bg-[#E2E8F0] text-[#0F172A] rounded-full font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="tab-incoming" class="space-y-3"></div>
+      <div id="tab-sent" class="hidden space-y-3"></div>
+    </section>
+
+    <!-- 4. COMPLETED SWAPS (quiz + certificates) -->
+    <section class="space-y-4 pt-2" id="completed-section">
+      <div>
+        <h2 class="text-[22px] font-bold text-[#0F172A] tracking-[-0.01em]">Completed Swaps</h2>
+        <p class="text-[14px] text-[#64748B] mt-0.5">Take the final quiz and download your certificate.</p>
+      </div>
+      <div id="completed-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: EDIT SKILL PROFILE -->
+  <div id="skill-modal" class="fixed inset-0 z-50 hidden bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 sm:p-7 shadow-elevate border border-[#E2E8F0] space-y-6 transform transition-all">
+
+      <div class="flex items-center justify-between pb-4 border-b border-[#E2E8F0]">
+        <div>
+          <h3 class="text-[18px] font-bold text-[#0F172A]">Edit Your Skills</h3>
+          <p class="text-[13px] text-[#64748B] mt-0.5">Keep your teach and learn offerings accurate to get matched</p>
+        </div>
+        <button onclick="closeSkillModal()" class="w-10 h-10 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0] flex items-center justify-center transition-colors focus-ring" aria-label="Close">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <label for="teach-input" class="block text-[14px] font-bold text-[#0F172A]">
+          Skills I Can Teach (Offers)
+        </label>
+        <div class="flex gap-2">
+          <input type="text" id="teach-input" maxlength="80" placeholder="e.g. Python, Graphic Design, Git" class="flex-1 h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring"/>
+          <button onclick="addSkill('teach')" class="h-11 px-4 bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-[13px] rounded-xl transition-colors focus-ring min-h-[44px]">
+            Add
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1" id="modal-teach-chips"></div>
+      </div>
+
+      <div class="space-y-3 pt-2">
+        <label for="learn-input" class="block text-[14px] font-bold text-[#0F172A]">
+          Skills I Want to Learn (Requests)
+        </label>
+        <div class="flex gap-2">
+          <input type="text" id="learn-input" maxlength="80" placeholder="e.g. Docker, Data Science, React" class="flex-1 h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 focus-ring"/>
+          <button onclick="addSkill('learn')" class="h-11 px-4 bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-[13px] rounded-xl transition-colors focus-ring min-h-[44px]">
+            Add
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1" id="modal-learn-chips"></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-4 border-t border-[#E2E8F0]">
+        <button onclick="closeSkillModal()" class="px-4 py-2.5 border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F1F5F9] text-[14px] font-semibold rounded-xl transition-colors min-h-[44px] focus-ring">
+          Cancel
+        </button>
+        <button id="skill-save-btn" onclick="saveSkillModal()" class="px-5 py-2.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[14px] font-semibold rounded-xl transition-colors min-h-[44px] focus-ring">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROPOSAL (send a request / accept with your roadmap) -->
+  <div id="proposal-modal" class="fixed inset-0 z-50 hidden bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="proposal-title">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 sm:p-7 shadow-elevate border border-[#E2E8F0] space-y-5">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+        <div>
+          <h3 id="proposal-title" class="text-[18px] font-bold text-[#0F172A]">Send your proposal</h3>
+          <p id="proposal-sub" class="text-[13px] text-[#64748B] mt-0.5"></p>
+        </div>
+        <button onclick="closeProposal()" class="w-10 h-10 shrink-0 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0] flex items-center justify-center transition-colors focus-ring" aria-label="Close">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <label for="proposal-roadmap" class="block text-[14px] font-bold text-[#0F172A]">Your roadmap (Google Doc link)</label>
+        <input type="url" id="proposal-roadmap" maxlength="200" placeholder="https://docs.google.com/document/d/..." class="w-full h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 outline-none"/>
+        <p class="text-[12px] text-[#64748B]">Write what you will teach, week by week. In Google Docs choose Share, then &ldquo;Anyone with the link can view&rdquo;.</p>
+      </div>
+
+      <div id="proposal-extra" class="space-y-4">
+        <div class="space-y-2">
+          <label for="proposal-weeks" class="block text-[14px] font-bold text-[#0F172A]">How many weeks?</label>
+          <input type="number" id="proposal-weeks" min="1" max="52" value="3" class="w-full h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 outline-none sm:w-32"/>
+          <p class="text-[12px] text-[#64748B]">Starts at 3 weeks. You can add more weeks later from the session card.</p>
+        </div>
+        <div class="space-y-2">
+          <label for="proposal-message" class="block text-[14px] font-bold text-[#0F172A]">Short message <span class="font-medium text-[#64748B]">(optional)</span></label>
+          <input type="text" id="proposal-message" maxlength="300" class="w-full h-11 px-3.5 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-xl text-[14px] text-[#0F172A] placeholder-[#64748B]/60 outline-none"/>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-4 border-t border-[#E2E8F0]">
+        <button onclick="closeProposal()" class="px-4 py-2.5 border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F1F5F9] text-[14px] font-semibold rounded-xl transition-colors min-h-[44px] focus-ring">Cancel</button>
+        <button id="proposal-submit" onclick="submitProposal()" class="px-5 py-2.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[14px] font-semibold rounded-xl transition-colors min-h-[44px] focus-ring">Send proposal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-[#0F172A] text-white px-5 py-3 rounded-xl shadow-elevate flex items-center gap-3 text-[14px] font-medium transition-all">
+    <span class="material-symbols-outlined text-[#F59E0B] text-xl" id="toast-icon">check_circle</span>
+    <span id="toast-msg">Swap request sent successfully!</span>
+  </div>
+
+  <!-- MINIMAL PRODUCTION FOOTER (Deep Slate #0F172A) -->
+  <footer aria-labelledby="footer-heading" class="mt-16 bg-[#0F172A] text-white pt-16 pb-12 border-t border-[#1E293B]">
+<h2 class="sr-only" id="footer-heading">Footer</h2>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#1E293B]">
+<!-- Brand Info Column -->
+<div class="md:col-span-6 space-y-4">
+<!-- Logo placed in clean white capsule for high-contrast presentation -->
+<div class="inline-block">
+<span class="hb-brand on-dark"><img src="logo-mark.svg" alt="" class="hb-mark"/><span class="hb-word"><span class="hb-w1">Hunar</span> <span class="hb-w2">Barhao</span></span></span>
+</div>
+<p class="text-sm text-[#64748B] max-w-sm">
+            Hunar Barhao matches people who want to learn with people who want to teach. Knowledge exchange through reciprocal learning.
+          </p>
+<div class="text-xs font-semibold text-[#94A3B8] tracking-wider uppercase">
+            SIKHO SIKHAO
+          </div>
+</div>
+<!-- Product Links -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider">Product</h3>
+<ul class="space-y-2.5 text-sm text-[#64748B]">
+<li><a class="hover:text-white transition-colors" href="Home.html#how-it-works">How it works</a></li>
+<li><a class="hover:text-white transition-colors" href="Home.html#benefits">Benefits</a></li>
+<li><a class="hover:text-white transition-colors" href="Home.html#skills">Skills</a></li>
+</ul>
+</div>
+<!-- Account Links -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider">Account</h3>
+<ul class="space-y-2.5 text-sm text-[#64748B]">
+<li><a class="hover:text-white transition-colors" href="Dashboard.html">Dashboard</a></li>
+<li><a class="hover:text-white transition-colors" href="EditProfile.html">Edit profile</a></li>
+</ul>
+</div>
+</div>
+<!-- Copyright Bar -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+<p>© 2026 Hunar Barhao. All rights reserved. · <a class="hover:text-white underline" href="terms.html">Terms</a> · <a class="hover:text-white underline" href="privacy.html">Privacy</a></p>
+<p>Empowering mutual growth through skill swapping.</p>
+</div>
+</div>
+</footer>
+
+  <!-- DASHBOARD LOGIC (talks to the Express + MongoDB backend) -->
+  <script>
+    /* ---------- Helpers ---------- */
+    const token = localStorage.getItem('token');
+    let me = null;          // the logged-in user
+    let matches = [];       // suggested matches from /api/matches
+    let swaps = [];         // my swaps from /api/swaps
+    let activeFilter = 'all';
+    const draft = { teach: [], learn: [] };
+
+    const byId = (id) => document.getElementById(id);
+    const norm = (s) => String(s).trim().toLowerCase();
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function initialsOf(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      return parts.slice(0, 2).map((p) => p[0]).join('').toUpperCase() || '?';
+    }
+
+    function timeAgo(dateStr) {
+      const secs = Math.max(0, (Date.now() - new Date(dateStr).getTime()) / 1000);
+      if (secs < 60) return 'just now';
+      const mins = Math.floor(secs / 60);
+      if (mins < 60) return mins + (mins === 1 ? ' minute ago' : ' minutes ago');
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return hrs + (hrs === 1 ? ' hour ago' : ' hours ago');
+      const days = Math.floor(hrs / 24);
+      return days + (days === 1 ? ' day ago' : ' days ago');
+    }
+
+    function showToast(message, icon = 'check_circle') {
+      const toastEl = byId('toast');
+      byId('toast-msg').textContent = message;
+      byId('toast-icon').textContent = icon;
+      toastEl.classList.remove('hidden');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toastEl.classList.add('hidden'), 3500);
+    }
+
+    function clearLogin() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+    }
+
+    // fetch wrapper: adds the login token, handles errors
+    async function api(path, options = {}) {
+      const res = await fetch(path, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token,
+          ...(options.headers || {})
+        }
+      });
+      if (res.status === 401) {
+        clearLogin();
+        window.location.replace('Login.html');
+        throw new Error('unauthorized');
+      }
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok) throw new Error(data.message || 'Something went wrong');
+      return data;
+    }
+
+    /* ---------- Header and greeting ---------- */
+    function applyHeader(user) {
+      if (!user) return;
+      const where = [user.city, user.university].filter(Boolean).join(' • ');
+      byId('welcome-name').textContent = String(user.fullName || '').trim().split(/\s+/)[0] || 'there';
+      byId('header-name').textContent = user.fullName;
+      byId('header-initials').textContent = initialsOf(user.fullName);
+      byId('header-meta').textContent = where || 'Hunar Barhao member';
+    }
+
+    /* ---------- Skill matrix ---------- */
+    function teachChip(s) {
+      return `<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#CCFBF1] text-[#134E4A] border border-[#0F766E]/20"><span class="material-symbols-outlined text-[15px]">school</span>${esc(s)}</span>`;
+    }
+    function learnChip(s) {
+      return `<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-[#EEF2FF] text-[#4338CA] border border-[#4F46E5]/20"><span class="material-symbols-outlined text-[15px]">lightbulb</span>${esc(s)}</span>`;
+    }
+    const emptyChipText = '<span class="text-[13px] text-[#64748B]">Nothing added yet. Click “Edit Skills”.</span>';
+
+    function renderSkills() {
+      const t = me.skillsOffered, l = me.skillsWanted;
+      byId('user-teach-chips').innerHTML = t.length ? t.map(teachChip).join('') : emptyChipText;
+      byId('user-learn-chips').innerHTML = l.length ? l.map(learnChip).join('') : emptyChipText;
+      byId('teach-count').textContent = t.length + (t.length === 1 ? ' skill offered' : ' skills offered');
+      byId('learn-count').textContent = l.length + (l.length === 1 ? ' skill requested' : ' skills requested');
+    }
+
+    /* ---------- Active sessions (top of page) + request banner ---------- */
+    /* ---------- Session details (meeting link, contact, note) ---------- */
+    function safeHref(u) {
+      return /^https?:\/\//i.test(String(u || '')) ? u : '';
+    }
+    function hostOf(u) {
+      try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+    }
+    function sessionBlock(s) {
+      const link = safeHref(s.sessionLink);
+      const email = s.other && s.other.email ? s.other.email : '';
+      const res = safeHref(s.resourceLink);
+      const resBtn = res
+        ? `<a href="${esc(res)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-white border border-[#E2E8F0] hover:border-[#4F46E5] text-[#0F172A] hover:text-[#4F46E5] text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[16px]">folder_open</span><span>Learning folder</span></a>`
+        : '';
+      const mine = s.iAmSender ? s.roadmapFrom : s.roadmapTo;
+      const theirs = s.iAmSender ? s.roadmapTo : s.roadmapFrom;
+      const roadmapLink = (label, u) => safeHref(u)
+        ? `<a href="${esc(safeHref(u))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[13px] font-semibold text-[#4F46E5] hover:underline min-h-[32px]"><span class="material-symbols-outlined text-[16px]">description</span>${esc(label)}</a>`
+        : '';
+      const roadmapRow = [roadmapLink('Your roadmap', mine), roadmapLink(String(s.other.fullName || '').split(' ')[0] + "'s roadmap", theirs)].filter(Boolean).join('');
+      const joinBtn = link
+        ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[16px]">videocam</span><span>Join session</span><span class="text-white/80 font-normal">(${esc(hostOf(link))})</span></a>`
+        : `<span class="text-[13px] text-[#64748B]">No session link yet. Agree on a time, then paste a Google Meet link below (or share a Drive folder).</span>`;
+      return `
+          <div class="rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] p-3.5 space-y-2.5">
+            <div class="text-[12px] font-semibold text-[#64748B] uppercase tracking-wider flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">event</span>How you will meet</div>
+            ${email ? `<p class="text-[13px] text-[#0F172A]"><span class="text-[#64748B]">Contact:</span> <a class="font-semibold text-[#4F46E5] hover:underline break-all" href="mailto:${esc(email)}">${esc(email)}</a></p>` : ''}
+            ${s.sessionNote ? `<p class="text-[13px] text-[#0F172A]"><span class="text-[#64748B]">Plan:</span> ${esc(s.sessionNote)}</p>` : ''}
+            ${roadmapRow ? `<div class="flex flex-wrap items-center gap-x-4 gap-y-1">${roadmapRow}</div>` : ''}
+            <div class="flex flex-wrap items-center gap-2">${joinBtn}${resBtn}</div>
+            <details class="group">
+              <summary class="cursor-pointer text-[13px] font-semibold text-[#4F46E5] hover:underline select-none min-h-[32px] flex items-center">${link || res || s.sessionNote ? 'Edit meeting link, folder &amp; plan' : 'Add meeting link, folder &amp; plan'}</summary>
+              <div class="mt-2 space-y-2">
+                <label class="block text-[12px] font-semibold text-[#0F172A]" for="sl-${esc(s.id)}">Session link</label>
+                <input id="sl-${esc(s.id)}" type="text" maxlength="200" value="${esc(s.sessionLink || '')}" placeholder="https://meet.google.com/abc-defg-hij" class="w-full h-11 px-3 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-lg text-[13px] outline-none"/>
+                <label class="block text-[12px] font-semibold text-[#0F172A]" for="rl-${esc(s.id)}">Learning folder (Google Drive link)</label>
+                <input id="rl-${esc(s.id)}" type="text" maxlength="200" value="${esc(s.resourceLink || '')}" placeholder="https://drive.google.com/drive/folders/..." class="w-full h-11 px-3 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-lg text-[13px] outline-none"/>
+                <label class="block text-[12px] font-semibold text-[#0F172A]" for="sn-${esc(s.id)}">Plan / notes (days, time, Drive folder link)</label>
+                <input id="sn-${esc(s.id)}" type="text" maxlength="200" value="${esc(s.sessionNote || '')}" placeholder="e.g. Saturdays 8pm. Notes in our Google Drive folder" class="w-full h-11 px-3 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-lg text-[13px] outline-none"/>
+                <button onclick="saveDetails('${esc(s.id)}', this)" class="inline-flex items-center justify-center px-4 py-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold rounded-lg min-h-[44px] focus-ring">Save</button>
+              </div>
+            </details>
+          </div>`;
+    }
+    async function saveDetails(id, btn) {
+      btn.disabled = true;
+      try {
+        await api('/api/swaps/' + id, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            action: 'details',
+            sessionLink: byId('sl-' + id).value,
+            resourceLink: byId('rl-' + id).value,
+            sessionNote: byId('sn-' + id).value
+          })
+        });
+        showToast('Session details saved!');
+        await refreshAll();
+      } catch (e) {
+        if (e.message !== 'unauthorized') showToast(e.message, 'error');
+        btn.disabled = false;
+      }
+    }
+
+    function renderActive() {
+      const active = swaps.filter((s) => s.status === 'accepted');
+      const incoming = swaps.filter((s) => s.status === 'pending' && !s.iAmSender);
+      const waiting = swaps.filter((s) => s.status === 'pending' && s.iAmSender);
+      const list = byId('active-list');
+
+      byId('active-count').textContent = active.length ? active.length + (active.length === 1 ? ' session in progress' : ' sessions in progress') : '';
+
+      // requests that need MY answer
+      const banner = byId('pending-banner');
+      if (incoming.length) {
+        byId('pending-banner-text').innerHTML = `You have <strong>${incoming.length}</strong> ${incoming.length === 1 ? 'request' : 'requests'} waiting for your response.`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // active sessions with progress
+      if (!active.length) {
+        list.innerHTML = `
+          <div class="md:col-span-2 border-2 border-dashed border-[#E2E8F0] rounded-xl p-6 text-center bg-white/60">
+            <p class="text-[15px] font-semibold text-[#0F172A]">No active sessions right now</p>
+            <p class="text-[13px] text-[#64748B] mt-1">${waiting.length ? 'Your pending requests are listed below. Once someone accepts, the session starts here.' : 'Send a swap request to one of your suggested matches below, or accept a request, and your session will show up here.'}</p>
+          </div>`;
+      } else {
+        list.innerHTML = active.map((s) => {
+          const learn = s.iAmSender ? s.requestedSkill : s.offeredSkill;
+          const teach = s.iAmSender ? s.offeredSkill : s.requestedSkill;
+          const done = s.sessionsDone || 0;
+          const total = s.totalSessions || 3;
+          const pct = Math.min(100, Math.round((done / total) * 100));
+          return `
+        <div class="bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] rounded-xl p-5 shadow-subtle flex flex-col gap-4 transition-all">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#0F766E]/20 text-[#134E4A] font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">${esc(initialsOf(s.other.fullName))}</div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="Profile.html?id=${esc(s.other.id)}" class="text-[15px] font-bold text-[#0F172A] hover:text-[#4F46E5] hover:underline">${esc(s.other.fullName)}</a>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EEF2FF] text-[#4F46E5]">Active swap in progress</span>
+              </div>
+              <p class="text-[14px] text-[#0F172A] mt-1.5">
+                You learn <span class="font-semibold text-[#4338CA]">${esc(learn)}</span> &bull; You teach <span class="font-semibold text-[#134E4A]">${esc(teach)}</span>
+              </p>
+              <p class="text-[12px] text-[#64748B] mt-1">Started ${esc(timeAgo(s.updatedAt))}</p>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[12px] mb-1.5">
+              <span class="font-semibold text-[#134E4A] inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">verified</span>Progress</span>
+              <span class="text-[#64748B] font-medium">${done} of ${total} weeks completed</span>
+            </div>
+            <div class="h-2 bg-[#E2E8F0] rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}">
+              <div class="h-full bg-[#F59E0B] rounded-full transition-all" style="width:${pct}%"></div>
+            </div>
+          </div>
+          ${sessionBlock(s)}
+          ${done >= total ? quizBlock(s) : ''}
+          ${done >= total ? `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[12px] text-[#134E4A] font-semibold">All ${total} weeks done. Well done!</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="respondSwap('${esc(s.id)}', 'extend', this)" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-[#E2E8F0] hover:border-[#4F46E5] text-[#0F172A] hover:text-[#4F46E5] text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[16px]">add</span><span>Add 1 more week</span></button>
+              <button onclick="respondSwap('${esc(s.id)}', 'complete', this)" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[16px]">task_alt</span><span>Finish swap</span></button>
+            </div>
+          </div>` : `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[12px] text-[#64748B]">Tap after you finish a week of learning together.</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="respondSwap('${esc(s.id)}', 'extend', this)" class="inline-flex items-center justify-center gap-1 px-3 py-2 text-[#4F46E5] hover:bg-[#EEF2FF] text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[16px]">add</span><span>Add week</span></button>
+              <button onclick="respondSwap('${esc(s.id)}', 'progress', this)" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring shrink-0"><span class="material-symbols-outlined text-[16px]">add_task</span><span>Mark week done</span></button>
+            </div>
+          </div>`}
+        </div>`;
+        }).join('');
+      }
+
+      // requests I sent that are still pending (so the status is always visible)
+      byId('waiting-wrap').classList.toggle('hidden', !waiting.length);
+      byId('waiting-list').innerHTML = waiting.map((s) => `
+        <div class="bg-white border border-amber-200 rounded-xl p-4 shadow-subtle flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-[#FEF3C7] text-[#92400E] font-bold text-sm flex items-center justify-center shrink-0">${esc(initialsOf(s.other.fullName))}</div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="Profile.html?id=${esc(s.other.id)}" class="text-[14px] font-bold text-[#0F172A] hover:text-[#4F46E5] hover:underline">${esc(s.other.fullName)}</a>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3C7] text-[#92400E]">Pending</span>
+              </div>
+              <p class="text-[12px] text-[#64748B] mt-0.5 truncate">You asked to learn ${esc(s.requestedSkill)} &bull; ${esc(timeAgo(s.createdAt))}</p>
+            </div>
+          </div>
+          <button onclick="respondSwap('${esc(s.id)}', 'cancel', this)" class="text-[12px] font-semibold text-[#B91C1C] hover:bg-red-50 px-3 py-2 rounded-lg transition-colors focus-ring min-h-[44px] shrink-0">Withdraw</button>
+        </div>`).join('');
+    }
+
+    /* ---------- Matches ---------- */
+    function visibleMatches() {
+      if (activeFilter === 'all') return matches;
+      return matches.filter((m) => m.skillsOffered.some((s) => norm(s) === norm(activeFilter)));
+    }
+
+    function renderFilters() {
+      const seen = new Set();
+      const chips = [];
+      (me.skillsWanted || []).forEach((skill) => {
+        const key = norm(skill);
+        if (seen.has(key)) return;
+        seen.add(key);
+        const count = matches.filter((m) => m.skillsOffered.some((s) => norm(s) === key)).length;
+        if (count) chips.push({ skill, count });
+      });
+
+      if (activeFilter !== 'all' && !chips.some((c) => norm(c.skill) === norm(activeFilter))) activeFilter = 'all';
+
+      const on = 'bg-[#4F46E5] text-white font-semibold';
+      const off = 'bg-white border border-[#E2E8F0] text-[#64748B] hover:text-[#0F172A] hover:border-[#CBD5E1] font-medium';
+      const base = 'filter-btn px-3.5 py-1.5 text-[13px] rounded-full transition-colors focus-ring min-h-[44px] whitespace-nowrap';
+
+      let html = `<button data-skill="all" onclick="setFilter(this.dataset.skill)" class="${base} ${activeFilter === 'all' ? on : off}">All Matches (${matches.length})</button>`;
+      chips.forEach((c) => {
+        html += `<button data-skill="${esc(c.skill)}" onclick="setFilter(this.dataset.skill)" class="${base} ${norm(activeFilter) === norm(c.skill) ? on : off}">${esc(c.skill)} (${c.count})</button>`;
+      });
+      byId('filter-container').innerHTML = matches.length ? html : '';
+    }
+
+    function setFilter(skill) {
+      activeFilter = skill;
+      renderMatches();
+    }
+
+    function skillChips(list, mine, kind) {
+      const mineSet = new Set((mine || []).map(norm));
+      const shown = list.slice(0, 6);
+      const base = kind === 'teach' ? 'bg-[#CCFBF1] text-[#134E4A]' : 'bg-[#EEF2FF] text-[#4338CA]';
+      let html = shown.map((s) => {
+        const hit = mineSet.has(norm(s)) ? ' ring-1 ring-[#4F46E5]/40 font-semibold' : '';
+        return `<span class="px-2.5 py-1 rounded-md text-[12px] font-medium ${base}${hit}">${esc(s)}</span>`;
+      }).join('');
+      if (list.length > 6) html += `<span class="px-2.5 py-1 rounded-md text-[12px] font-medium bg-[#E2E8F0] text-[#64748B]">+${list.length - 6}</span>`;
+      return html || '<span class="text-[12px] text-[#64748B]">None listed</span>';
+    }
+
+    function matchCard(m) {
+      const pair = swaps.find((x) => (x.status === 'pending' || x.status === 'accepted') && String(x.other.id) === String(m.id));
+      const where = [m.university, m.city].filter(Boolean).join(' • ') || 'Hunar Barhao member';
+
+      const badge = m.matchType === 'perfect'
+        ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#CCFBF1] text-[#134E4A] uppercase tracking-wide"><span class="material-symbols-outlined text-[14px]">sync_alt</span>Perfect match</span>'
+        : '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EEF2FF] text-[#4338CA] uppercase tracking-wide"><span class="material-symbols-outlined text-[14px]">school</span>Can teach you</span>';
+
+      let action;
+      if (pair && pair.status === 'accepted') {
+        action = `<button disabled class="flex-1 inline-flex items-center justify-center gap-2 bg-[#CCFBF1] text-[#134E4A] border border-[#0F766E]/30 cursor-default text-[14px] font-semibold rounded-lg py-3 px-4 min-h-[44px]"><span class="material-symbols-outlined text-[18px]">podcasts</span><span>Active session</span></button>`;
+      } else if (pair && pair.iAmSender) {
+        action = `<button disabled class="flex-1 inline-flex items-center justify-center gap-2 bg-[#FEF3C7] text-[#92400E] border border-amber-200 cursor-default text-[14px] font-semibold rounded-lg py-3 px-4 min-h-[44px]"><span class="material-symbols-outlined text-[18px]">hourglass_top</span><span>Pending reply</span></button>`;
+      } else if (pair) {
+        action = `<a href="#swaps-section" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#FEF3C7] text-[#92400E] border border-amber-200 text-[14px] font-semibold rounded-lg py-3 px-4 min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[18px]">mark_email_unread</span><span>Wants to swap: respond</span></a>`;
+      } else {
+        action = `<button onclick="requestSwap('${esc(m.id)}', this)" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[14px] font-semibold rounded-lg py-3 px-4 transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[18px]">swap_calls</span><span>Request Swap</span></button>`;
+      }
+
+      return `
+        <article class="match-card bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] rounded-xl p-6 shadow-subtle hover:shadow-elevate transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <a href="Profile.html?id=${esc(m.id)}" class="w-12 h-12 rounded-full bg-[#E2E8F0] border border-[#E2E8F0] text-[#0F172A] font-bold text-sm flex items-center justify-center shrink-0" aria-label="View profile of ${esc(m.fullName)}">${esc(initialsOf(m.fullName))}</a>
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-bold text-[#0F172A] leading-tight"><a href="Profile.html?id=${esc(m.id)}" class="hover:text-[#4F46E5] hover:underline">${esc(m.fullName)}</a></h3>
+                <p class="text-[12px] text-[#64748B] mt-0.5 truncate">${esc(where)}</p>
+              </div>
+            </div>
+            <div class="mt-4">${badge}</div>
+            <div class="mt-5 space-y-3 text-[13px]">
+              <div>
+                <span class="text-[11px] font-semibold text-[#134E4A] uppercase tracking-wider block mb-1.5">Can teach</span>
+                <div class="flex flex-wrap gap-1.5">${skillChips(m.skillsOffered, me.skillsWanted, 'teach')}</div>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-[#4338CA] uppercase tracking-wider block mb-1.5">Wants to learn</span>
+                <div class="flex flex-wrap gap-1.5">${skillChips(m.skillsWanted, me.skillsOffered, 'learn')}</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center gap-2">
+            ${action}
+            <a href="Profile.html?id=${esc(m.id)}" class="inline-flex items-center justify-center px-4 py-3 border border-[#E2E8F0] hover:border-[#4F46E5] text-[#0F172A] hover:text-[#4F46E5] text-[14px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring">Profile</a>
+          </div>
+        </article>`;
+    }
+
+    function renderMatches() {
+      renderFilters();
+      const list = visibleMatches();
+      const hasSkills = me.skillsOffered.length || me.skillsWanted.length;
+      const grid = byId('matches-grid');
+      const empty = byId('matches-empty');
+
+      byId('match-pill-text').innerHTML = matches.length
+        ? `<strong class="font-bold text-[#4F46E5]">${matches.length} ${matches.length === 1 ? 'peer matches' : 'peers match'}</strong> your learning goals today`
+        : (hasSkills ? 'No matches yet. More students are joining.' : 'Add your skills to get matched');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        byId('matches-empty-title').textContent = hasSkills ? 'No matches yet' : 'Add your skills to get matches';
+        byId('matches-empty-text').textContent = hasSkills
+          ? 'Nobody matches your skills right now. Try adding more skills, or check back as more students join.'
+          : 'Tell us what you can teach and what you want to learn, and we will find students for you.';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(matchCard).join('');
+    }
+
+    /* ---------- Final quiz (Google Form) + certificates ---------- */
+    function firstName(s) { return String((s.other && s.other.fullName) || '').trim().split(/\s+/)[0] || 'your partner'; }
+
+    function quizBlock(s) {
+      const name = firstName(s);
+      const mine = safeHref(s.myQuiz);
+      const theirs = safeHref(s.theirQuiz);
+      const linkBtn = (u, label) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-white border border-[#E2E8F0] hover:border-[#4F46E5] text-[#0F172A] hover:text-[#4F46E5] text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[16px]">quiz</span><span>${label}</span></a>`;
+      const input = `
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="qz-${esc(s.id)}" type="text" maxlength="200" value="${esc(s.myQuiz || '')}" placeholder="https://forms.gle/... (Google Form link)" aria-label="Your quiz link" class="flex-1 h-11 px-3 border border-[#E2E8F0] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/20 rounded-lg text-[13px] outline-none"/>
+              <button onclick="saveQuiz('${esc(s.id)}', this)" class="inline-flex items-center justify-center px-4 py-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold rounded-lg min-h-[44px] focus-ring">${mine ? 'Update' : 'Save quiz'}</button>
+            </div>`;
+      return `
+          <div class="rounded-lg bg-[#FFFBEB] border border-amber-200 p-3.5 space-y-3">
+            <div class="text-[12px] font-semibold text-[#92400E] uppercase tracking-wider flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">quiz</span>Final quiz</div>
+            <div class="space-y-1.5">
+              <p class="text-[13px] font-semibold text-[#0F172A]">1. Your quiz for ${esc(name)}</p>
+              <p class="text-[12px] text-[#64748B]">Make a short Google Form (5 to 10 questions) on what you taught, then paste its link.</p>
+              ${mine ? `<div class="flex flex-wrap items-center gap-2">${linkBtn(mine, 'Open your quiz')}<span class="text-[12px] font-semibold ${s.theyDidQuiz ? 'text-[#0F766E]' : 'text-[#64748B]'}">${s.theyDidQuiz ? esc(name) + ' has taken it' : 'Waiting for ' + esc(name)}</span></div>` : ''}
+              <details ${mine ? '' : 'open'}>
+                <summary class="cursor-pointer text-[13px] font-semibold text-[#4F46E5] hover:underline select-none min-h-[32px] flex items-center">${mine ? 'Change quiz link' : 'Add quiz link'}</summary>
+                <div class="mt-2">${input}</div>
+              </details>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-amber-200">
+              <p class="text-[13px] font-semibold text-[#0F172A]">2. ${esc(name)}'s quiz for you</p>
+              ${theirs
+                ? `<div class="flex flex-wrap items-center gap-2">${linkBtn(theirs, 'Open quiz')}${s.iDidQuiz
+                    ? '<span class="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0F766E]"><span class="material-symbols-outlined text-[16px]">check_circle</span>You took this quiz</span>'
+                    : `<button onclick="markQuizDone('${esc(s.id)}', this)" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0F766E] hover:bg-[#115E59] text-white text-[13px] font-semibold rounded-lg min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[16px]">task_alt</span><span>I have taken it</span></button>`}</div>`
+                : `<p class="text-[12px] text-[#64748B]">Waiting for ${esc(name)} to add their quiz link.</p>`}
+            </div>
+          </div>`;
+    }
+
+    async function saveQuiz(id, btn) {
+      btn.disabled = true;
+      try {
+        await api('/api/swaps/' + id, { method: 'PATCH', body: JSON.stringify({ action: 'quiz', quizLink: byId('qz-' + id).value }) });
+        showToast('Quiz link saved!');
+        await refreshAll();
+      } catch (e) {
+        if (e.message !== 'unauthorized') showToast(e.message, 'error');
+        btn.disabled = false;
+      }
+    }
+
+    async function markQuizDone(id, btn) {
+      btn.disabled = true;
+      try {
+        await api('/api/swaps/' + id, { method: 'PATCH', body: JSON.stringify({ action: 'quizdone' }) });
+        showToast('Quiz marked as done!');
+        await refreshAll();
+      } catch (e) {
+        if (e.message !== 'unauthorized') showToast(e.message, 'error');
+        btn.disabled = false;
+      }
+    }
+
+    function certButton(s, type, label, unlocked, hint) {
+      return unlocked
+        ? `<a href="Certificate.html?id=${esc(s.id)}&type=${type}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 ${type === 'learner' ? 'bg-[#4F46E5] hover:bg-[#4338CA]' : 'bg-[#0F766E] hover:bg-[#115E59]'} text-white text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[16px]">workspace_premium</span><span>${label}</span></a>`
+        : `<div class="rounded-lg border border-dashed border-[#CBD5E1] px-3.5 py-2 min-h-[44px] flex items-center gap-2 text-[12px] text-[#64748B]"><span class="material-symbols-outlined text-[16px]">lock</span><span><strong class="text-[#0F172A]">${label}</strong>: ${hint}</span></div>`;
+    }
+
+    function renderCompleted() {
+      const list = byId('completed-list');
+      const done = swaps.filter((s) => s.status === 'completed');
+      if (!done.length) {
+        list.innerHTML = `
+          <div class="bg-white border border-[#E2E8F0] rounded-xl p-8 text-center shadow-subtle">
+            <p class="text-[15px] font-semibold text-[#0F172A]">No completed swaps yet</p>
+            <p class="text-[13px] text-[#64748B] mt-1">When you tap &ldquo;Finish swap&rdquo; on an active session, it moves here with its quiz and certificates.</p>
+          </div>`;
+        return;
+      }
+      list.innerHTML = done.map((s) => {
+        const learn = s.iAmSender ? s.requestedSkill : s.offeredSkill;
+        const teach = s.iAmSender ? s.offeredSkill : s.requestedSkill;
+        const name = firstName(s);
+        const when = s.completedAt || s.updatedAt;
+        return `
+        <div class="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-subtle flex flex-col gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#F59E0B]/20 text-[#92400E] font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">${esc(initialsOf(s.other.fullName))}</div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="Profile.html?id=${esc(s.other.id)}" class="text-[15px] font-bold text-[#0F172A] hover:text-[#4F46E5] hover:underline">${esc(s.other.fullName)}</a>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#CCFBF1] text-[#134E4A]">Completed</span>
+              </div>
+              <p class="text-[14px] text-[#0F172A] mt-1.5">You learned <span class="font-semibold text-[#4338CA]">${esc(learn)}</span> &bull; You taught <span class="font-semibold text-[#134E4A]">${esc(teach)}</span></p>
+              <p class="text-[12px] text-[#64748B] mt-1">${esc(s.totalSessions || 3)} weeks &bull; finished ${esc(timeAgo(when))}</p>
+            </div>
+          </div>
+          ${quizBlock(s)}
+          <div class="flex flex-wrap items-center gap-2">
+            ${certButton(s, 'learner', 'Course Completion Certificate', s.learnerCert, `take ${esc(name)}'s quiz to unlock`)}
+            ${certButton(s, 'mentor', 'Peer Mentor Certificate', s.mentorCert, `add your quiz and let ${esc(name)} take it`)}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    /* ---------- Incoming / sent tabs ---------- */
+    function renderRequests() {
+      const incoming = swaps.filter((s) => s.status === 'pending' && !s.iAmSender);
+      const sent = swaps.filter((s) => s.iAmSender && (s.status === 'pending' || s.status === 'declined'));
+
+      byId('incoming-badge').textContent = incoming.length;
+      byId('sent-badge').textContent = sent.length;
+
+      byId('tab-incoming').innerHTML = incoming.length ? incoming.map((s) => `
+        <div class="bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] rounded-xl p-5 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#E2E8F0] border border-[#E2E8F0] text-[#0F172A] font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">${esc(initialsOf(s.other.fullName))}</div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="Profile.html?id=${esc(s.other.id)}" class="text-[15px] font-bold text-[#0F172A] hover:text-[#4F46E5] hover:underline">${esc(s.other.fullName)}</a>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3C7] text-[#92400E]">Pending Your Response</span>
+                <span class="text-[12px] text-[#64748B]">${esc(timeAgo(s.createdAt))}</span>
+              </div>
+              <p class="text-[14px] text-[#0F172A] mt-1.5">
+                Wants to learn <span class="font-semibold text-[#134E4A]">${esc(s.requestedSkill)}</span> from you, and offers <span class="font-semibold text-[#4338CA]">${esc(s.offeredSkill)}</span> in return
+              </p>
+              ${s.message ? `<p class="text-[13px] text-[#64748B] mt-1 italic">&ldquo;${esc(s.message)}&rdquo;</p>` : ''}
+              <p class="text-[13px] text-[#0F172A] mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span><span class="text-[#64748B]">Plan:</span> ${esc(s.totalSessions || 3)} weeks</span>
+                ${safeHref(s.roadmapFrom) ? `<a href="${esc(safeHref(s.roadmapFrom))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-[#4F46E5] hover:underline min-h-[32px]"><span class="material-symbols-outlined text-[16px]">description</span>View their roadmap</a>` : ''}
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 self-end md:self-center">
+            <button onclick="respondSwap('${esc(s.id)}', 'decline', this)" class="inline-flex items-center justify-center px-4 py-2 border border-[#E2E8F0] text-[#B91C1C] hover:bg-red-50 text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring">Decline</button>
+            <button onclick="acceptSwap('${esc(s.id)}')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+              <span>Accept Swap</span>
+            </button>
+          </div>
+        </div>`).join('') : `
+        <div class="bg-white border border-[#E2E8F0] rounded-xl p-8 text-center shadow-subtle">
+          <p class="text-[15px] font-semibold text-[#0F172A]">No incoming requests</p>
+          <p class="text-[13px] text-[#64748B] mt-1">When someone asks to swap skills with you, it will appear here.</p>
+        </div>`;
+
+      byId('tab-sent').innerHTML = sent.length ? sent.map((s) => {
+        const pending = s.status === 'pending';
+        const badge = pending
+          ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3C7] text-[#92400E]">Pending response</span>'
+          : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEE2E2] text-[#B91C1C]">Declined</span>';
+        return `
+        <div class="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#E2E8F0] border border-[#E2E8F0] text-[#0F172A] font-bold text-sm flex items-center justify-center shrink-0">${esc(initialsOf(s.other.fullName))}</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <a href="Profile.html?id=${esc(s.other.id)}" class="text-[15px] font-bold text-[#0F172A] hover:text-[#4F46E5] hover:underline">${esc(s.other.fullName)}</a>
+                ${badge}
+              </div>
+              <p class="text-[13px] text-[#64748B] mt-1">
+                Sent ${esc(timeAgo(s.createdAt))} &bull; You asked to learn <span class="font-semibold text-[#0F172A]">${esc(s.requestedSkill)}</span>
+              </p>
+            </div>
+          </div>
+          ${pending ? `<button onclick="respondSwap('${esc(s.id)}', 'cancel', this)" class="text-[13px] font-semibold text-[#B91C1C] hover:bg-red-50 px-3.5 py-2 rounded-lg transition-colors focus-ring min-h-[44px] self-end sm:self-center">Withdraw Proposal</button>` : ''}
+        </div>`;
+      }).join('') : `
+        <div class="bg-white border border-[#E2E8F0] rounded-xl p-8 text-center shadow-subtle">
+          <p class="text-[15px] font-semibold text-[#0F172A]">No sent proposals</p>
+          <p class="text-[13px] text-[#64748B] mt-1">Use “Request Swap” on a suggested match to send one.</p>
+        </div>`;
+    }
+
+    function switchTab(tabId, btnElement) {
+      ['incoming', 'sent'].forEach((t) => byId('tab-' + t).classList.add('hidden'));
+      byId('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.remove('text-[#4F46E5]', 'bg-white', 'shadow-sm', 'font-semibold');
+        b.classList.add('text-[#64748B]', 'font-medium');
+      });
+      btnElement.classList.add('text-[#4F46E5]', 'bg-white', 'shadow-sm', 'font-semibold');
+      btnElement.classList.remove('text-[#64748B]', 'font-medium');
+    }
+
+    /* ---------- Loading data ---------- */
+    async function loadSwaps() {
+      const data = await api('/api/swaps');
+      swaps = data.swaps || [];
+      renderActive();
+      renderRequests();
+      renderCompleted();
+      if (!loadSwaps.opened) {
+        loadSwaps.opened = true;
+        const inc = swaps.filter((x) => x.status === 'pending' && !x.iAmSender).length;
+        const snt = swaps.filter((x) => x.iAmSender && (x.status === 'pending' || x.status === 'declined')).length;
+        if (!inc && snt) switchTab('sent', byId('tab-btn-sent'));
+      }
+    }
+
+    async function loadMatches() {
+      const data = await api('/api/matches');
+      matches = data.matches || [];
+      renderMatches();
+    }
+
+    async function refreshAll() {
+      await loadSwaps();
+      await loadMatches();
+    }
+
+    /* ---------- Actions ---------- */
+    let proposalCtx = null;
+
+    function requestSwap(userId, btn) {
+      const m = matches.find((x) => String(x.id) === String(userId));
+      if (!m) return;
+
+      const requestedSkill = (m.teachesWhatIWant[0] || m.skillsOffered[0] || '').trim();
+      const offeredSkill = (m.wantsWhatITeach[0] || me.skillsOffered[0] || '').trim();
+      if (!offeredSkill) { showToast('Add a skill you can teach first (Edit Skills).', 'info'); return; }
+      if (!requestedSkill) { showToast(m.fullName + ' has not listed a skill to teach yet.', 'info'); return; }
+
+      openProposal({ mode: 'request', userId, name: m.fullName, requestedSkill, offeredSkill });
+    }
+
+    function acceptSwap(id) {
+      const s = swaps.find((x) => String(x.id) === String(id));
+      if (!s) return;
+      openProposal({ mode: 'accept', id, name: s.other.fullName });
+    }
+
+    function openProposal(ctx) {
+      proposalCtx = ctx;
+      const isReq = ctx.mode === 'request';
+      byId('proposal-title').textContent = isReq ? 'Send your proposal' : 'Accept and share your roadmap';
+      byId('proposal-sub').textContent = isReq
+        ? `You learn ${ctx.requestedSkill} from ${ctx.name} and teach ${ctx.offeredSkill}.`
+        : `Share your own roadmap so ${ctx.name} knows what you will teach.`;
+      byId('proposal-submit').textContent = isReq ? 'Send proposal' : 'Accept swap';
+      byId('proposal-submit').disabled = false;
+      byId('proposal-extra').classList.toggle('hidden', !isReq);
+      byId('proposal-roadmap').value = '';
+      byId('proposal-weeks').value = 3;
+      byId('proposal-message').value = isReq
+        ? `Hi ${ctx.name.split(' ')[0]}! I'd love to learn ${ctx.requestedSkill} from you, and I can teach you ${ctx.offeredSkill} in return.`
+        : '';
+      byId('proposal-modal').classList.remove('hidden');
+      byId('proposal-roadmap').focus();
+    }
+
+    function closeProposal() {
+      byId('proposal-modal').classList.add('hidden');
+      proposalCtx = null;
+    }
+
+    async function submitProposal() {
+      if (!proposalCtx) return;
+      const roadmapLink = byId('proposal-roadmap').value.trim();
+      if (!roadmapLink) { showToast('Please paste your roadmap Google Doc link.', 'info'); byId('proposal-roadmap').focus(); return; }
+      const btn = byId('proposal-submit');
+      btn.disabled = true;
+      const ctx = proposalCtx;
+      try {
+        if (ctx.mode === 'request') {
+          await api('/api/swaps', {
+            method: 'POST',
+            body: JSON.stringify({
+              to: ctx.userId,
+              requestedSkill: ctx.requestedSkill,
+              offeredSkill: ctx.offeredSkill,
+              message: byId('proposal-message').value,
+              roadmapLink,
+              weeks: Number(byId('proposal-weeks').value) || 3
+            })
+          });
+          showToast('Proposal sent to ' + ctx.name + '!');
+        } else {
+          await api('/api/swaps/' + ctx.id, { method: 'PATCH', body: JSON.stringify({ action: 'accept', roadmapLink }) });
+          showToast('Accepted! It is now an active session.');
+        }
+        closeProposal();
+        await refreshAll();
+      } catch (e) {
+        if (e.message !== 'unauthorized') showToast(e.message, 'error');
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !byId('proposal-modal').classList.contains('hidden')) closeProposal();
+    });
+
+    async function respondSwap(id, action, btn) {
+      btn.disabled = true;
+      const messages = {
+        accept: 'Proposal accepted! It is now an active session.',
+        decline: 'Proposal declined.',
+        cancel: 'Proposal withdrawn.',
+        extend: 'One more week added.',
+        complete: 'Swap completed! Find it under Completed Swaps for the quiz and certificates.'
+      };
+      try {
+        const res = await api('/api/swaps/' + id, { method: 'PATCH', body: JSON.stringify({ action }) });
+        let msg = messages[action];
+        if (action === 'progress') {
+          msg = res.sessionsDone >= res.totalSessions
+            ? 'All weeks done! Finish the swap or add another week.'
+            : `Week ${res.sessionsDone} of ${res.totalSessions} done.`;
+        }
+        showToast(msg, action === 'decline' || action === 'cancel' ? 'info' : 'check_circle');
+        await refreshAll();
+      } catch (e) {
+        if (e.message !== 'unauthorized') showToast(e.message, 'error');
+        btn.disabled = false;
+      }
+    }
+
+    /* ---------- Edit skills modal ---------- */
+    function renderDraft() {
+      ['teach', 'learn'].forEach((type) => {
+        const style = type === 'teach'
+          ? 'bg-[#CCFBF1] text-[#134E4A] border border-[#0F766E]/20'
+          : 'bg-[#EEF2FF] text-[#4338CA] border border-[#4F46E5]/20';
+        byId('modal-' + type + '-chips').innerHTML = draft[type].map((s, i) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium ${style}">
+            ${esc(s)}
+            <button onclick="removeSkill('${type}', ${i})" class="w-6 h-6 hover:text-red-700 flex items-center justify-center rounded-full" aria-label="Remove ${esc(s)}">✕</button>
+          </span>`).join('');
+      });
+    }
+
+    function openSkillModal() {
+      if (!me) return;
+      draft.teach = [...me.skillsOffered];
+      draft.learn = [...me.skillsWanted];
+      renderDraft();
+      byId('skill-modal').classList.remove('hidden');
+    }
+    function closeSkillModal() {
+      byId('skill-modal').classList.add('hidden');
+    }
+
+    function addSkill(type) {
+      const input = byId(type + '-input');
+      // "Python, Git" adds two skills at once
+      input.value.split(',').forEach((raw) => {
+        const val = raw.replace(/\s+/g, ' ').trim();
+        if (!val) return;
+        if (val.length > 40) { showToast('Each skill must be 40 characters or less.', 'info'); return; }
+        if (draft[type].length >= 15) { showToast('You can add up to 15 skills.', 'info'); return; }
+        if (draft[type].some((s) => norm(s) === norm(val))) return;
+        draft[type].push(val);
+      });
+      input.value = '';
+      renderDraft();
+    }
+
+    function removeSkill(type, index) {
+      draft[type].splice(index, 1);
+      renderDraft();
+    }
+
+    async function saveSkillModal() {
+      const btn = byId('skill-save-btn');
+      btn.disabled = true;
+      try {
+        const data = await api('/api/me', {
+          method: 'PUT',
+          body: JSON.stringify({ skillsOffered: draft.teach, skillsWanted: draft.learn })
+        });
+        me = data.user;
+        localStorage.setItem('user', JSON.stringify(me));
+        renderSkills();
+        closeSkillModal();
+        showToast('Skill exchange profile updated!');
+        await loadMatches();
+      } catch (e) {
+        if (e.message !== 'unauthorized') showToast(e.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ---------- Start ---------- */
+    async function initDashboard() {
+      if (!token) return; // the guard in <head> already redirects to Login.html
+
+      try { applyHeader(JSON.parse(localStorage.getItem('user'))); } catch (e) {}
+
+      byId('logout-btn').addEventListener('click', clearLogin);
+      ['teach', 'learn'].forEach((type) => {
+        byId(type + '-input').addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') { ev.preventDefault(); addSkill(type); }
+        });
+      });
+
+      try {
+        const data = await api('/api/me');
+        me = data.user;
+        me.skillsOffered = me.skillsOffered || [];
+        me.skillsWanted = me.skillsWanted || [];
+        if (!me.profileCompleted) { window.location.replace('EditProfile.html?setup=1'); return; }
+        localStorage.setItem('user', JSON.stringify(me));
+        applyHeader(me);
+        renderSkills();
+        await refreshAll();
+      } catch (e) {
+        if (e.message !== 'unauthorized') {
+          console.error(e);
+          showToast('Server se connect nahi ho saka', 'error');
+        }
+      }
+    }
+
+    initDashboard();
+  </script>
+<script src="theme.js" defer></script></body>
+</html>

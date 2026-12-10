@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Profile — Hunar Barhao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script>
+    // Login guard: no token means not logged in
+    if (!localStorage.getItem('token')) { window.location.replace('Login.html'); }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#4F46E5',
+              hover: '#4338CA',
+              light: '#EEF2FF',
+              subtle: '#E0E7FF'
+            },
+            tealAccent: {
+              DEFAULT: '#0F766E',
+              hover: '#115E59',
+              badgeBg: '#CCFBF1',
+              badgeText: '#134E4A'
+            },
+            slateDark: '#0F172A',
+            slateMuted: '#64748B',
+            hairline: '#E2E8F0',
+            hairlineHover: '#CBD5E1',
+            amberState: {
+              bg: '#FEF3C7',
+              text: '#92400E',
+              star: '#F59E0B'
+            },
+            redState: {
+              bg: '#FEE2E2',
+              text: '#B91C1C'
+            }
+          },
+          boxShadow: {
+            subtle: '0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)',
+            elevate: '0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid #4F46E5;
+      outline-offset: 2px;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg"/><link rel="stylesheet" href="theme.css"/></head>
+<body class="bg-[#F8FAFC] text-[#0F172A] min-h-screen flex flex-col antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white border-b border-[#E2E8F0]">
+    <div class="max-w-[1100px] mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Lockup -->
+      <div class="flex items-center gap-8">
+        <a href="Home.html" class="inline-flex items-center gap-3 focus-ring rounded-lg py-1 px-1">
+          <span class="hb-brand"><img src="logo-mark.svg" alt="" class="hb-mark"/><span class="hb-word"><span class="hb-w1">Hunar</span> <span class="hb-w2">Barhao</span></span></span>
+          <span class="hidden sm:inline-block text-[12px] font-semibold text-[#64748B] tracking-wider uppercase pl-2 border-l border-[#E2E8F0]">
+            Sikho Sikhao
+          </span>
+        </a>
+
+        <!-- Main Nav Links -->
+        <nav aria-label="Primary" id="main-nav" class="hidden md:flex items-center gap-1">
+          <a href="Dashboard.html" class="px-3.5 py-2 text-[14px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors focus-ring">
+            Dashboard
+          </a>
+          <a href="Dashboard.html#swaps-section" class="px-3.5 py-2 text-[14px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors focus-ring">
+            My Swaps
+          </a>
+          <a href="Dashboard.html#matches-section" class="px-3.5 py-2 text-[14px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-colors focus-ring">
+            Find Matches
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right User Controls -->
+      <div class="flex items-center gap-3">
+        <!-- User Pill -->
+        <div class="flex items-center gap-3 pl-3 pr-2 py-1.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-full">
+          <div class="w-8 h-8 rounded-full bg-[#4F46E5] text-white flex items-center justify-center font-bold text-xs ring-2 ring-white" id="header-initials">
+            ·
+          </div>
+          <div class="hidden sm:flex flex-col text-left leading-tight pr-1">
+            <span id="header-name" class="text-[13px] font-semibold text-[#0F172A]">Loading…</span>
+            <span id="header-meta" class="text-[11px] text-[#64748B]"></span>
+          </div>
+          <a id="profile-btn" href="EditProfile.html" title="My Profile" aria-label="My Profile" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-[#64748B] hover:text-[#4F46E5] hover:bg-[#EEF2FF] transition-colors focus-ring">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+          </a>
+          <a id="logout-btn" href="Home.html" onclick="try{localStorage.removeItem('token');localStorage.removeItem('user');}catch(e){}" class="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full text-[12px] font-semibold text-[#64748B] hover:text-[#B91C1C] hover:bg-red-50 transition-colors focus-ring" title="Log Out" aria-label="Log Out"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Log out</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[860px] mx-auto px-4 sm:px-6 py-8 space-y-6" id="profile-page">
+
+    <a href="Dashboard.html" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#64748B] hover:text-[#4F46E5] transition-colors focus-ring rounded-lg">
+      <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      Back to dashboard
+    </a>
+
+    <div id="profile-loading" class="bg-white border border-[#E2E8F0] rounded-xl p-12 text-center shadow-subtle text-[14px] text-[#64748B]">Loading profile…</div>
+
+    <div id="profile-error" class="hidden bg-white border border-[#E2E8F0] rounded-xl p-12 text-center shadow-subtle">
+      <div class="w-12 h-12 rounded-full bg-[#E2E8F0] text-[#64748B] flex items-center justify-center mx-auto mb-3">
+        <span class="material-symbols-outlined text-2xl">person_off</span>
+      </div>
+      <h4 class="text-[16px] font-bold text-[#0F172A]">Profile not found</h4>
+      <p class="text-[14px] text-[#64748B] mt-1" id="profile-error-text">This profile does not exist.</p>
+      <a href="Dashboard.html" class="mt-4 inline-flex items-center justify-center px-4 py-2 bg-[#4F46E5] text-white text-[13px] font-semibold rounded-lg hover:bg-[#4338CA] transition-colors focus-ring min-h-[44px]">Go to dashboard</a>
+    </div>
+
+    <article id="profile-card" class="hidden bg-white border border-[#E2E8F0] rounded-xl shadow-subtle overflow-hidden">
+
+      <!-- Top: avatar, name, action -->
+      <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div class="flex items-center gap-4 min-w-0">
+          <div id="pf-initials" class="w-20 h-20 rounded-full bg-[#4F46E5] text-white font-bold text-2xl flex items-center justify-center shrink-0 ring-4 ring-[#EEF2FF]"></div>
+          <div class="min-w-0">
+            <h1 id="pf-name" class="text-[26px] sm:text-[30px] font-bold text-[#0F172A] tracking-[-0.02em] leading-tight"></h1>
+            <p id="pf-where" class="text-[14px] text-[#64748B] mt-1"></p>
+            <p id="pf-since" class="text-[12px] text-[#64748B] mt-0.5"></p>
+          </div>
+        </div>
+        <div id="pf-action" class="shrink-0"></div>
+      </div>
+
+      <!-- About -->
+      <div class="px-6 sm:px-8 py-6 border-t border-[#E2E8F0] space-y-4">
+        <h2 class="text-[12px] font-semibold text-[#64748B] uppercase tracking-wider">About</h2>
+        <p id="pf-bio" class="text-[14px] text-[#0F172A] leading-relaxed whitespace-pre-line"></p>
+        <p class="text-[12px] text-[#64748B]">Details are entered by the member and are not verified by Hunar Barhao. Check their LinkedIn before you swap.</p>
+        <div id="pf-links-wrap" class="space-y-3 pt-2">
+          <p id="pf-links-hint" class="text-[13px] text-[#64748B]"></p>
+          <div id="pf-links" class="flex flex-wrap gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="px-6 sm:px-8 py-6 border-t border-[#E2E8F0] grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <span class="text-[12px] font-semibold text-[#134E4A] uppercase tracking-wider flex items-center gap-1.5 mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>Can teach
+          </span>
+          <div id="pf-teach" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <span class="text-[12px] font-semibold text-[#4338CA] uppercase tracking-wider flex items-center gap-1.5 mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span>Wants to learn
+          </span>
+          <div id="pf-learn" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-[#0F172A] text-white px-5 py-3 rounded-xl shadow-elevate flex items-center gap-3 text-[14px] font-medium transition-all">
+    <span class="material-symbols-outlined text-[#F59E0B] text-xl" id="toast-icon">check_circle</span>
+    <span id="toast-msg">Swap request sent successfully!</span>
+  </div>
+
+  <!-- MINIMAL PRODUCTION FOOTER (Deep Slate #0F172A) -->
+  <footer aria-labelledby="footer-heading" class="mt-16 bg-[#0F172A] text-white pt-16 pb-12 border-t border-[#1E293B]">
+<h2 class="sr-only" id="footer-heading">Footer</h2>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#1E293B]">
+<!-- Brand Info Column -->
+<div class="md:col-span-6 space-y-4">
+<!-- Logo placed in clean white capsule for high-contrast presentation -->
+<div class="inline-block">
+<span class="hb-brand on-dark"><img src="logo-mark.svg" alt="" class="hb-mark"/><span class="hb-word"><span class="hb-w1">Hunar</span> <span class="hb-w2">Barhao</span></span></span>
+</div>
+<p class="text-sm text-[#64748B] max-w-sm">
+            Hunar Barhao matches people who want to learn with people who want to teach. Knowledge exchange through reciprocal learning.
+          </p>
+<div class="text-xs font-semibold text-[#94A3B8] tracking-wider uppercase">
+            SIKHO SIKHAO
+          </div>
+</div>
+<!-- Product Links -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider">Product</h3>
+<ul class="space-y-2.5 text-sm text-[#64748B]">
+<li><a class="hover:text-white transition-colors" href="Home.html#how-it-works">How it works</a></li>
+<li><a class="hover:text-white transition-colors" href="Home.html#benefits">Benefits</a></li>
+<li><a class="hover:text-white transition-colors" href="Home.html#skills">Skills</a></li>
+</ul>
+</div>
+<!-- Account Links -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider">Account</h3>
+<ul class="space-y-2.5 text-sm text-[#64748B]">
+<li><a class="hover:text-white transition-colors" href="Dashboard.html">Dashboard</a></li>
+<li><a class="hover:text-white transition-colors" href="EditProfile.html">Edit profile</a></li>
+</ul>
+</div>
+</div>
+<!-- Copyright Bar -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+<p>© 2026 Hunar Barhao. All rights reserved. · <a class="hover:text-white underline" href="terms.html">Terms</a> · <a class="hover:text-white underline" href="privacy.html">Privacy</a></p>
+<p>Empowering mutual growth through skill swapping.</p>
+</div>
+</div>
+</footer>
+
+  <script>
+    const token = localStorage.getItem('token');
+    let me = null;
+    let person = null;
+    let swaps = [];
+
+    const byId = (id) => document.getElementById(id);
+    const norm = (s) => String(s).trim().toLowerCase();
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function initialsOf(name) {
+      const p = String(name || '').trim().split(/\s+/).filter(Boolean);
+      return p.slice(0, 2).map((x) => x[0]).join('').toUpperCase() || '?';
+    }
+    function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? u : ''; }
+    function showToast(message, icon = 'check_circle') {
+      byId('toast-msg').textContent = message;
+      byId('toast-icon').textContent = icon;
+      byId('toast').classList.remove('hidden');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => byId('toast').classList.add('hidden'), 3500);
+    }
+    function clearLogin() { localStorage.removeItem('token'); localStorage.removeItem('user'); }
+
+    async function api(path, options = {}) {
+      const res = await fetch(path, {
+        ...options,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(options.headers || {}) }
+      });
+      if (res.status === 401) { clearLogin(); window.location.replace('Login.html'); throw new Error('unauthorized'); }
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok) throw new Error(data.message || 'Something went wrong');
+      return data;
+    }
+
+    function applyHeader(user) {
+      if (!user) return;
+      const where = [user.city, user.university].filter(Boolean).join(' • ');
+      byId('header-name').textContent = user.fullName;
+      byId('header-initials').textContent = initialsOf(user.fullName);
+      byId('header-meta').textContent = where || 'Hunar Barhao member';
+    }
+
+    function skillChips(list, mine, kind, highlight) {
+      if (!list.length) return '<span class="text-[13px] text-[#64748B]">Nothing listed yet.</span>';
+      const mineSet = new Set((mine || []).map(norm));
+      const base = kind === 'teach' ? 'bg-[#CCFBF1] text-[#134E4A]' : 'bg-[#EEF2FF] text-[#4338CA]';
+      return list.map((s) => {
+        const hit = highlight && mineSet.has(norm(s)) ? ' ring-1 ring-[#4F46E5]/40 font-semibold' : '';
+        return `<span class="px-3 py-1.5 rounded-md text-[13px] font-medium ${base}${hit}">${esc(s)}</span>`;
+      }).join('');
+    }
+
+    function overlap(a, b) {
+      const set = new Set((b || []).map(norm));
+      return (a || []).filter((x) => set.has(norm(x)));
+    }
+
+    function renderAction(isMe) {
+      const box = byId('pf-action');
+      if (isMe) {
+        box.innerHTML = `<a href="EditProfile.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-[#E2E8F0] hover:border-[#4F46E5] text-[#0F172A] hover:text-[#4F46E5] text-[14px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[18px]">edit</span><span>Edit Profile</span></a>`;
+        return;
+      }
+      const pair = swaps.find((s) => (s.status === 'pending' || s.status === 'accepted') && String(s.other.id) === String(person.id));
+      if (pair && pair.status === 'accepted') {
+        box.innerHTML = `<a href="Dashboard.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#CCFBF1] text-[#134E4A] border border-[#0F766E]/30 text-[14px] font-semibold rounded-lg min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[18px]">podcasts</span><span>Active session</span></a>`;
+      } else if (pair && pair.iAmSender) {
+        box.innerHTML = `<span class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FEF3C7] text-[#92400E] border border-amber-200 text-[14px] font-semibold rounded-lg min-h-[44px]"><span class="material-symbols-outlined text-[18px]">hourglass_top</span><span>Pending reply</span></span>`;
+      } else if (pair) {
+        box.innerHTML = `<a href="Dashboard.html#swaps-section" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FEF3C7] text-[#92400E] border border-amber-200 text-[14px] font-semibold rounded-lg min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[18px]">mark_email_unread</span><span>Wants to swap: respond</span></a>`;
+      } else {
+        box.innerHTML = `<button id="req-btn" onclick="requestSwap(this)" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[14px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring"><span class="material-symbols-outlined text-[18px]">swap_calls</span><span>Request Swap</span></button>`;
+      }
+    }
+
+    function renderProfile() {
+      const isMe = String(person.id) === String(me.id);
+
+      byId('pf-initials').textContent = initialsOf(person.fullName);
+      byId('pf-name').textContent = person.fullName;
+      byId('pf-where').textContent = [person.university, person.city].filter(Boolean).join(' • ') || 'Hunar Barhao member';
+      byId('pf-since').textContent = person.memberSince
+        ? 'Member since ' + new Date(person.memberSince).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+        : '';
+      document.title = person.fullName + ' — Hunar Barhao';
+
+      byId('pf-bio').textContent = person.bio || 'No introduction added yet.';
+
+      const li = safeUrl(person.linkedin), pf = safeUrl(person.portfolio);
+      const linkBase = 'inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-[#E2E8F0] hover:border-[#4F46E5] text-[#0F172A] hover:text-[#4F46E5] text-[14px] font-semibold rounded-lg transition-colors min-h-[44px] focus-ring';
+      let links = '';
+      if (li) links += `<a href="${esc(li)}" target="_blank" rel="noopener noreferrer" class="${linkBase}"><span class="material-symbols-outlined text-[18px]">badge</span><span>View LinkedIn profile</span></a>`;
+      if (pf) links += `<a href="${esc(pf)}" target="_blank" rel="noopener noreferrer" class="${linkBase}"><span class="material-symbols-outlined text-[18px]">folder_open</span><span>View portfolio &amp; projects</span></a>`;
+      byId('pf-links').innerHTML = links;
+      byId('pf-links-hint').textContent = li
+        ? 'For a detailed introduction, visit the LinkedIn profile.'
+        : (pf ? 'See their projects in the portfolio.' : 'No links added yet.');
+
+      const myOffered = me.skillsOffered || [], myWanted = me.skillsWanted || [];
+      byId('pf-teach').innerHTML = skillChips(person.skillsOffered || [], myWanted, 'teach', !isMe);
+      byId('pf-learn').innerHTML = skillChips(person.skillsWanted || [], myOffered, 'learn', !isMe);
+
+      renderAction(isMe);
+      byId('profile-loading').classList.add('hidden');
+      byId('profile-card').classList.remove('hidden');
+    }
+
+    async function requestSwap(btn) {
+      const requestedSkill = (overlap(person.skillsOffered, me.skillsWanted)[0] || (person.skillsOffered || [])[0] || '').trim();
+      const offeredSkill = (overlap(person.skillsWanted, me.skillsOffered)[0] || (me.skillsOffered || [])[0] || '').trim();
+      if (!offeredSkill) { showToast('Add a skill you can teach first (Edit Profile).', 'info'); return; }
+      if (!requestedSkill) { showToast(person.fullName + ' has not listed a skill to teach yet.', 'info'); return; }
+
+      btn.disabled = true;
+      try {
+        await api('/api/swaps', {
+          method: 'POST',
+          body: JSON.stringify({
+            to: person.id,
+            requestedSkill,
+            offeredSkill,
+            message: `Hi ${person.fullName.split(' ')[0]}! I'd love to learn ${requestedSkill} from you, and I can teach you ${offeredSkill} in return.`
+          })
+        });
+        showToast('Swap request sent to ' + person.fullName + '!');
+        swaps = (await api('/api/swaps')).swaps || [];
+        renderAction(false);
+      } catch (e) {
+        if (e.message !== 'unauthorized') showToast(e.message, 'error');
+        btn.disabled = false;
+      }
+    }
+
+    function showError(text) {
+      byId('profile-loading').classList.add('hidden');
+      byId('profile-error-text').textContent = text;
+      byId('profile-error').classList.remove('hidden');
+    }
+
+    async function init() {
+      if (!token) return;
+      try { applyHeader(JSON.parse(localStorage.getItem('user'))); } catch (e) {}
+      byId('logout-btn').addEventListener('click', clearLogin);
+      try {
+        me = (await api('/api/me')).user;
+        me.skillsOffered = me.skillsOffered || [];
+        me.skillsWanted = me.skillsWanted || [];
+        if (!me.profileCompleted) { window.location.replace('EditProfile.html?setup=1'); return; }
+        localStorage.setItem('user', JSON.stringify(me));
+        applyHeader(me);
+
+        const id = new URLSearchParams(window.location.search).get('id') || me.id;
+        try {
+          person = (await api('/api/users/' + encodeURIComponent(id))).user;
+        } catch (e) {
+          if (e.message === 'unauthorized') return;
+          showError(e.message);
+          return;
+        }
+        swaps = (await api('/api/swaps')).swaps || [];
+        renderProfile();
+      } catch (e) {
+        if (e.message !== 'unauthorized') showError('Server se connect nahi ho saka.');
+      }
+    }
+    init();
+  </script>
+<script src="theme.js" defer></script></body>
+</html>
