@@ -1,4 +1,4 @@
-# Hunar Barhao (Seekh & Sikhao)
+# Hunar Barhao (Seekho & Sikhao)
 
 A peer-to-peer skill-exchange web application built for a fifth-semester Web Engineering course, where learners connect to teach and learn skills reciprocally.
 
