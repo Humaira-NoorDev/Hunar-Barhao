@@ -1,6 +1,8 @@
 // Use public DNS for the Atlas lookup (fixes querySrv ECONNREFUSED on some networks)
-const dns = require('node:dns');
-dns.setServers(['8.8.8.8', '1.1.1.1']);
+if (!process.env.VERCEL) {
+  const dns = require('node:dns');
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+}
 
 require('dotenv').config();
 
@@ -36,11 +38,39 @@ if (!JWT_SECRET) {
   process.exit(1);
 }
 
-/* ---------- MongoDB connection ---------- */
-mongoose
-  .connect(MONGO_URI, { family: 4, serverSelectionTimeoutMS: 15000 })
-  .then(() => console.log('✅ MongoDB Connected Successfully!'))
-  .catch((err) => console.error('❌ DB Error:', err.message));
+/* ---------- MongoDB connection (Serverless-safe) ---------- */
+let cachedConn = null;
+
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!cachedConn) {
+    cachedConn = mongoose
+      .connect(MONGO_URI, { serverSelectionTimeoutMS: 15000 })
+      .then((m) => {
+        console.log('✅ MongoDB Connected Successfully!');
+        return m;
+      })
+      .catch((err) => {
+        cachedConn = null;
+        console.error('❌ DB Error:', err.message);
+        throw err;
+      });
+  }
+  await cachedConn;
+}
+
+// Har /api/ request se pehle DB connection ensure karein
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    res.status(503).json({ message: 'Database se connect nahi ho saka', error: err.message });
+  }
+});
+
+// Local server start hone par bhi connect karein
+connectDB().catch(() => {});
 
 /* ---------- Models ---------- */
 const userSchema = new mongoose.Schema(
